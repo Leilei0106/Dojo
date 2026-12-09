@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klotzfall</title>
+<meta name="claude:search" content="Klotzfall ist ein Puzzlespiel mit fallenden Blöcken im Browser, ähnlich wie klassische Fallende-Steine-Spiele. Man dreht und verschiebt sieben verschiedene Steinformen, füllt Reihen und sammelt Punkte, während das Tempo mit jedem Level steigt. Im Ninja-Look fallen farbige Elementsteine mit Wurfstern-Prägung in einen roten Tempelschrein vor Bergen im Abendrot. Steuerung per Tastatur oder Touch.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shojumaru&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a ninja adventure, bold and lively
+   IDEA a mountain temple at dusk; elemental stones fall into its red lacquer shrine
+   PICTURE the board in a temple frame with a pagoda roof, mountains and a red sun behind
+   COLOUR dusk indigo and plum ground, red lacquer, gold trim, black lacquer panels, seven element colours
+   TYPE Shojumaru (display) + Nunito (text)
+   LAYOUT laptop: shrine left, lacquer side panel right; phone: stats strip, shrine, touch pad */
+:root{color-scheme:dark;--bg:#1c1438;--bg2:#0d0a1c;--wood:#1d1512;--wood2:#120c0a;--woodink:#f3d27a;--gold:#e9b949;--red:#c4271f;--pit:#0e0c1e;--ink:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,#2a1850 0%,#5a1f4e 42%,#b8452f 70%,#2a1630 71%,var(--bg2) 100%) fixed var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px max(16px,4vw) 6px;max-width:760px;width:100%;margin:0 auto}
+.dojo-back{align-self:center;color:var(--gold);text-decoration:none;font-weight:800;font-size:15px;padding:6px 12px;border:2px solid var(--gold);border-radius:999px;background:rgba(0,0,0,.35);white-space:nowrap}.dojo-back:hover{background:rgba(233,185,73,.2)}
+header h1{flex:1}
+h1{font:400 clamp(28px,5vw,40px)/1.05 Shojumaru,Nunito,sans-serif;margin:0;color:var(--gold);text-shadow:0 3px 0 #5a120e}
+h1 svg{width:.8em;height:.8em;margin-right:.22em;vertical-align:-.06em;fill:var(--gold);filter:drop-shadow(0 3px 0 #5a120e)}
+.best{font-weight:700;opacity:.85;white-space:nowrap;font-size:15px}
+main{flex:1;min-height:0;width:100%;max-width:760px;margin:0 auto;padding:8px max(16px,4vw) 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,230px);grid-template-areas:"stage side";gap:22px}
+.stage{grid-area:stage;min-height:0;display:flex;justify-content:flex-end;align-items:flex-start}
+.scene{position:fixed;inset:auto 0 0 0;height:62%;z-index:-1;pointer-events:none}.scene svg{width:100%;height:100%;display:block}
+.stage{padding-top:30px}
+.crate{position:relative;padding:12px;border-radius:4px;background:linear-gradient(90deg,#8e1712,var(--red) 18%,#d8352a 50%,var(--red) 82%,#8e1712);box-shadow:inset 0 0 0 3px #7a120e,inset 0 0 0 5px var(--gold),0 14px 0 -4px rgba(0,0,0,.45)}
+.roof{position:absolute;left:-9%;right:-9%;top:-32px;height:40px;pointer-events:none}.roof svg{width:100%;height:100%;display:block;overflow:visible}
+canvas#cv{display:block;border-radius:6px;background:var(--pit);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35);touch-action:none;position:relative}
+.ov{position:absolute;inset:12px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:16% 14px 14px;background:rgba(14,18,48,.3)}
+.card{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:20px 18px;border-radius:6px;background:rgba(18,10,10,.9);border:2px solid rgba(233,185,73,.6);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ov[hidden]{display:none}
+.ov h2{font:400 28px/1.1 Shojumaru,sans-serif;margin:0;color:var(--gold)}
+.ov p{margin:0;max-width:22ch;font-weight:700;opacity:.92}
+.side{grid-area:side;display:flex;flex-direction:column;gap:14px}
+.panel{background:linear-gradient(170deg,var(--wood),var(--wood2));color:var(--woodink);border-radius:6px;padding:12px 14px;box-shadow:inset 0 0 0 2px #3a2a1c,inset 0 0 0 3px rgba(233,185,73,.55),0 6px 0 -2px rgba(0,0,0,.45)}
+.panel h3{font:700 15px/1.2 Nunito,sans-serif;margin:0 0 6px;color:#e9dcc0}
+#nx{display:block;width:100%;height:84px}
+.stats{display:grid;gap:6px;margin:0}
+.stats div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stats dt{font-weight:700;color:#e9dcc0;font-size:15px}
+.stats dd{margin:0;font:800 26px/1.1 Nunito,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:700 16px/1 Nunito,sans-serif;min-height:44px;border:0;border-radius:11px;padding:0 14px;cursor:pointer;color:#2a0f08;background:var(--gold);box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.45);touch-action:manipulation}
+button.alt{background:var(--red);color:#ffe9b0}
+button:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ov button{font-size:18px;padding:0 26px;min-height:50px}
+.keys{font-size:14px;line-height:1.55;margin:0;opacity:.9}
+.keys b{display:inline-block;min-width:1.7em;padding:0 5px;margin-right:4px;border-radius:5px;background:rgba(0,0,0,.4);color:var(--gold);text-align:center;font-weight:800}
+.pad{grid-area:pad;display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pad button{min-height:56px;padding:0;background:var(--red);display:flex;align-items:center;justify-content:center}
+.pad button.drop{background:var(--gold)}
+.pad button.drop svg{stroke:#2a0f08}
+.pad svg{width:26px;height:26px;fill:none;stroke:#ffe9b0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (pointer:coarse){.pad{display:grid}main{grid-template-areas:"stage side" "pad pad";grid-template-rows:minmax(0,1fr) auto}.keys{display:none}}
+@media (max-width:600px){
+ header{padding-top:10px}
+ h1{font-size:28px}
+ main{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "stage" "pad";grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding-bottom:12px}
+ .stage{justify-content:center}
+ .side{flex-direction:row;gap:8px;align-items:stretch}
+ .panel{padding:8px 10px}
+ .panel.next{flex:0 0 84px}
+ .panel.next h3{display:none}
+ #nx{height:52px}
+ .panel.sc{flex:1}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .stats div{flex-direction:column;align-items:flex-start;gap:0}
+ .stats dt{font-size:13px}
+ .stats dd{font-size:20px}
+ .btns{display:flex;flex-direction:column;gap:6px}
+ .btns button{min-height:30px;font-size:13px;padding:0 10px}
+ .keys{display:none}
+ .pad{display:grid}
+}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice"><circle cx="840" cy="150" r="90" fill="#f0603a" opacity=".85"/><path d="M0 330 L140 210 L230 280 L360 160 L470 270 L560 220 L700 300 L820 190 L960 290 L1080 200 L1200 260 L1200 500 L0 500Z" fill="#3a1840"/><path d="M0 390 L120 300 L260 370 L400 280 L540 360 L680 300 L820 380 L980 310 L1100 360 L1200 320 L1200 500 L0 500Z" fill="#241232"/><g fill="#150c1f"><path d="M0 500V420Q300 380 600 430T1200 410V500Z"/><g id="bb"><rect x="40" y="200" width="14" height="300"/><rect x="40" y="260" width="14" height="4" fill="#2c1a35"/><rect x="40" y="340" width="14" height="4" fill="#2c1a35"/><path d="M54 270q40-20 70-6q-40 2-70 14z"/><path d="M40 330q-36-22-64-6q36 0 64 14z"/></g><use href="#bb" x="40" y="40"/><use href="#bb" x="1100" y="20"/><use href="#bb" x="1060" y="70"/></g></svg></div>
+<header><a class="dojo-back" href="./index.html" aria-label="Zurück zum Dojo">← Dojo</a><h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 7.8L22 12l-7.8 2.2L12 23l-2.2-8.8L2 12l7.8-3.2zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" fill-rule="evenodd"/></svg>Klotzfall</h1><div class="best">Rekord <b id="best">0</b></div></header>
+<main>
+ <div class="stage" id="stage">
+  <div class="crate">
+   <div class="roof" aria-hidden="true"><svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 34Q60 30 90 14L310 14Q340 30 400 34L400 40L0 40Z" fill="#1b1210"/><path d="M60 14L200 0L340 14Z" fill="#2a1a14"/><path d="M0 34Q60 30 90 14L310 14Q340 30 400 34" fill="none" stroke="#e9b949" stroke-width="2.5"/><rect x="185" y="4" width="30" height="8" rx="2" fill="#e9b949"/></svg></div>
+   <canvas id="cv" aria-label="Spielfeld"></canvas>
+   <div class="ov" id="ov"><div class="card">
+    <h2 id="ovT">Klotzfall</h2>
+    <p id="ovP">Fülle Reihen mit Elementsteinen, bevor der Tempel voll ist.</p>
+    <button id="ovB">Spielen</button>
+   </div></div>
+  </div>
+ </div>
+ <aside class="side">
+  <div class="panel next"><h3>Nächster Stein</h3><canvas id="nx"></canvas></div>
+  <div class="panel sc">
+   <dl class="stats">
+    <div><dt>Punkte</dt><dd id="sS">0</dd></div>
+    <div><dt>Level</dt><dd id="sL">1</dd></div>
+    <div><dt>Reihen</dt><dd id="sR">0</dd></div>
+   </dl>
+  </div>
+  <div class="btns"><button id="bP" class="alt">Pause</button><button id="bN" class="alt">Neu</button></div>
+  <p class="keys"><b>← →</b>schieben<br><b>↑</b>drehen, <b>Z</b> andersrum<br><b>↓</b>schneller<br><b>Leer</b>fallen lassen<br><b>P</b>Pause</p>
+ </aside>
+ <div class="pad" id="pad">
+  <button data-a="L" aria-label="Links"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button data-a="R" aria-label="Rechts"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button data-a="U" aria-label="Drehen"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M19 4v4h-4"/></svg></button>
+  <button data-a="D" aria-label="Schneller"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+  <button data-a="H" class="drop" aria-label="Fallen lassen"><svg viewBox="0 0 24 24"><path d="M6 5l6 6 6-6M6 11l6 6 6-6M5 20h14"/></svg></button>
+ </div>
+</main>
+<script>
+{
+const COLS=10,ROWS=20;
+const COL={I:'#46c8f0',O:'#f2c230',T:'#9a52e0',S:'#3fbf62',Z:'#e8412c',J:'#3a62e8',L:'#e07a24'};
+const SH={I:[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],O:[[1,1],[1,1]],T:[[0,1,0],[1,1,1],[0,0,0]],S:[[0,1,1],[1,1,0],[0,0,0]],Z:[[1,1,0],[0,1,1],[0,0,0]],J:[[1,0,0],[1,1,1],[0,0,0]],L:[[0,0,1],[1,1,1],[0,0,0]]};
+const K=s=>s.split(' ').map(p=>p.split(',').map(Number));
+const KJ={'01':K('0,0 -1,0 -1,1 0,-2 -1,-2'),'10':K('0,0 1,0 1,-1 0,2 1,2'),'12':K('0,0 1,0 1,-1 0,2 1,2'),'21':K('0,0 -1,0 -1,1 0,-2 -1,-2'),'23':K('0,0 1,0 1,1 0,-2 1,-2'),'32':K('0,0 -1,0 -1,-1 0,2 -1,2'),'30':K('0,0 -1,0 -1,-1 0,2 -1,2'),'03':K('0,0 1,0 1,1 0,-2 1,-2')};
+const KI={'01':K('0,0 -2,0 1,0 -2,-1 1,2'),'10':K('0,0 2,0 -1,0 2,1 -1,-2'),'12':K('0,0 -1,0 2,0 -1,2 2,-1'),'21':K('0,0 1,0 -2,0 1,-2 -2,1'),'23':K('0,0 2,0 -1,0 2,1 -1,-2'),'32':K('0,0 -2,0 1,0 -2,-1 1,2'),'30':K('0,0 1,0 -2,0 1,-2 -2,1'),'03':K('0,0 -1,0 2,0 -1,2 2,-1')};
+const $=id=>document.getElementById(id);
+const cv=$('cv'),cx=cv.getContext('2d'),nx=$('nx'),nc=nx.getContext('2d'),stage=$('stage'),ov=$('ov');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>n.toLocaleString('de-DE');
+let S,cell=24,flash=null,acc=0,lockT=0,lockN=0,last=0;
+let best=0;try{best=+localStorage.getItem('klotzfall-best')||0}catch(e){}
+
+const rot=(m,dir)=>{const n=m.length,r=m.map(a=>a.slice());for(let y=0;y<n;y++)for(let x=0;x<n;x++)r[y][x]=dir>0?m[n-1-x][y]:m[x][n-1-y];return r};
+const empty=()=>Array.from({length:ROWS},()=>Array(COLS).fill(0));
+function bag(){const b=Object.keys(SH);for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function take(){if(S.bag.length<2)S.bag.push(...bag());return S.bag.shift()}
+function piece(t){const m=SH[t].map(a=>a.slice());return{t,m,r:0,x:Math.floor((COLS-m.length)/2),y:t==='I'?-1:0}}
+function fits(m,px,py){for(let y=0;y<m.length;y++)for(let x=0;x<m.length;x++)if(m[y][x]){const bx=px+x,by=py+y;if(bx<0||bx>=COLS||by>=ROWS)return false;if(by>=0&&S.b[by][bx])return false}return true}
+function speed(){return Math.max(50,1000*Math.pow(.8-(S.lv-1)*.007,S.lv-1))}
+
+function demo(){const b=empty();const rows=['IIII.OOJJJ','TTT.SSOOLJ','ZTSS.LLLJJ','ZZ.ITTTOOL','JZ.IOT.ZZL'];rows.forEach((r,i)=>[...r].forEach((c,x)=>{if(c!=='.')b[ROWS-rows.length+i][x]=c}));return b}
+function fresh(mode){S={b:empty(),bag:bag(),sc:0,ln:0,lv:1,mode:mode||'play',cur:null,nxt:null};S.cur=piece(take());S.nxt=take();acc=0;lockT=0;lockN=0;flash=null}
+function newGame(){fresh('play');hideOv();ui()}
+function spawn(){S.cur=piece(S.nxt);S.nxt=take();lockT=0;lockN=0;if(!fits(S.cur.m,S.cur.x,S.cur.y))over();}
+function over(){S.mode='over';if(S.sc>best){best=S.sc;try{localStorage.setItem('klotzfall-best',best)}catch(e){}}showOv('Tempel voll!',`${fmt(S.sc)} Punkte, Level ${S.lv}, ${S.ln} Reihen.`+(S.sc>=best&&S.sc>0?' Neuer Rekord!':''),'Nochmal');ui()}
+function move(dx,dy){if(S.mode!=='play'||flash)return false;const c=S.cur;if(fits(c.m,c.x+dx,c.y+dy)){c.x+=dx;c.y+=dy;if(dx&&lockT&&lockN<15){lockT=0;lockN++}return true}return false}
+function turn(dir){if(S.mode!=='play'||flash)return;const c=S.cur;if(c.t==='O')return;const m=rot(c.m,dir),nr=(c.r+dir+4)%4,tb=(c.t==='I'?KI:KJ)[''+c.r+nr];for(const[kx,ky]of tb){if(fits(m,c.x+kx,c.y-ky)){c.m=m;c.r=nr;c.x+=kx;c.y-=ky;if(lockT&&lockN<15){lockT=0;lockN++}return}}}
+function soft(){if(move(0,1)){S.sc+=1;acc=0;ui()}}
+function hard(){if(S.mode!=='play'||flash)return;let n=0;while(fits(S.cur.m,S.cur.x,S.cur.y+1)){S.cur.y++;n++}S.sc+=n*2;lock()}
+function lock(){const c=S.cur;let top=false;c.m.forEach((r,y)=>r.forEach((v,x)=>{if(v){if(c.y+y<0)top=true;else S.b[c.y+y][c.x+x]=c.t}}));S.cur=null;if(top){over();return}
+ const full=[];S.b.forEach((r,y)=>{if(r.every(Boolean))full.push(y)});
+ if(full.length){flash={rows:full,t:reduce?0:200}}else spawn();ui()}
+function clearRows(rows){rows.forEach(y=>{S.b.splice(y,1);S.b.unshift(Array(COLS).fill(0))});const n=rows.length;S.sc+=[0,100,300,500,800][n]*S.lv;S.ln+=n;const lv=1+Math.floor(S.ln/10);if(lv>S.lv)S.lv=lv;spawn();ui()}
+
+function pause(){if(S.mode==='play'){S.mode='pause';showOv('Pause','Kurz durchatmen. Weiter mit P oder dem Knopf.','Weiter')}else if(S.mode==='pause'){S.mode='play';hideOv();last=performance.now()}ui()}
+function showOv(t,p,b){$('ovT').textContent=t;$('ovP').textContent=p;$('ovB').textContent=b;ov.hidden=false}
+function hideOv(){ov.hidden=true}
+function ui(){$('sS').textContent=fmt(S.sc);$('sL').textContent=S.lv;$('sR').textContent=S.ln;$('best').textContent=fmt(best);$('bP').textContent=S.mode==='pause'?'Weiter':'Pause';$('bP').disabled=!(S.mode==='play'||S.mode==='pause');drawNext()}
+
+function block(g,x,y,s,col,alpha){g.globalAlpha=alpha||1;const r=Math.max(2,s*.14);const gr=g.createLinearGradient(x,y,x+s,y+s);gr.addColorStop(0,shade(col,.18));gr.addColorStop(1,shade(col,-.12));g.fillStyle=gr;rr(g,x+1,y+1,s-2,s-2,r);g.fill();
+ const e=Math.max(2,s*.13);g.fillStyle='rgba(255,255,255,.35)';rr(g,x+1,y+1,s-2,e,r);g.fill();g.fillStyle='rgba(0,0,0,.2)';rr(g,x+1,y+s-1-e,s-2,e,r);g.fill();
+ const m=x+s/2,n=y+s/2,a=s*.26,b=s*.07;g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.moveTo(m,n-a);g.lineTo(m+b,n-b);g.lineTo(m+a,n);g.lineTo(m+b,n+b);g.lineTo(m,n+a);g.lineTo(m-b,n+b);g.lineTo(m-a,n);g.lineTo(m-b,n-b);g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.28)';g.beginPath();g.arc(m,n,s*.045,0,7);g.fill();g.globalAlpha=1}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function shade(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,gg=n>>8&255,b=n&255;const f=v=>Math.round(a>0?v+(255-v)*a:v*(1+a));return`rgb(${f(r)},${f(gg)},${f(b)})`}
+
+function draw(){const s=cell;cx.clearRect(0,0,COLS*s,ROWS*s);cx.strokeStyle='rgba(255,255,255,.045)';cx.lineWidth=1;for(let x=1;x<COLS;x++){cx.beginPath();cx.moveTo(x*s+.5,0);cx.lineTo(x*s+.5,ROWS*s);cx.stroke()}for(let y=1;y<ROWS;y++){cx.beginPath();cx.moveTo(0,y*s+.5);cx.lineTo(COLS*s,y*s+.5);cx.stroke()}
+ S.b.forEach((r,y)=>r.forEach((v,x)=>{if(v)block(cx,x*s,y*s,s,COL[v])}));
+ if(flash){cx.fillStyle=`rgba(255,214,110,${.35+.55*(flash.t/200)})`;flash.rows.forEach(y=>cx.fillRect(0,y*s,COLS*s,s))}
+ const c=S.cur;if(c){if(S.mode==='play'){let gy=c.y;while(fits(c.m,c.x,gy+1))gy++;cx.lineWidth=2;cx.strokeStyle=shade(COL[c.t],.1);cx.globalAlpha=.55;c.m.forEach((r,y)=>r.forEach((v,x)=>{if(v&&gy+y>=0){rr(cx,(c.x+x)*s+3,(gy+y)*s+3,s-6,s-6,s*.14);cx.stroke()}}));cx.globalAlpha=1}
+  c.m.forEach((r,y)=>r.forEach((v,x)=>{if(v&&c.y+y>=0)block(cx,(c.x+x)*s,(c.y+y)*s,s,COL[c.t])}))}}
+function drawNext(){const d=devicePixelRatio||1,W=nx.clientWidth,H=nx.clientHeight;if(!W)return;nx.width=W*d;nx.height=H*d;nc.setTransform(d,0,0,d,0,0);nc.clearRect(0,0,W,H);if(!S.nxt||S.mode==='demo')return;const m=SH[S.nxt];let cells=[];m.forEach((r,y)=>r.forEach((v,x)=>{if(v)cells.push([x,y])}));const xs=cells.map(c=>c[0]),ys=cells.map(c=>c[1]);const w=Math.max(...xs)-Math.min(...xs)+1,h=Math.max(...ys)-Math.min(...ys)+1;const s=Math.min(W/(w+.6),H/(h+.6),28);const ox=(W-w*s)/2-Math.min(...xs)*s,oy=(H-h*s)/2-Math.min(...ys)*s;cells.forEach(([x,y])=>block(nc,ox+x*s,oy+y*s,s,COL[S.nxt]))}
+
+function fit(){const W=stage.clientWidth-24,H=stage.clientHeight-24-30;cell=Math.max(10,Math.floor(Math.min(H/ROWS,W/COLS)));const d=devicePixelRatio||1;cv.width=COLS*cell*d;cv.height=ROWS*cell*d;cv.style.width=COLS*cell+'px';cv.style.height=ROWS*cell+'px';cx.setTransform(d,0,0,d,0,0);draw();drawNext()}
+const ro=new ResizeObserver(fit);ro.observe(stage);
+
+function loop(t){const dt=Math.min(100,t-(last||t));last=t;
+ if(S.mode==='play'){
+  if(flash){flash.t-=dt;if(flash.t<=0){const r=flash.rows;flash=null;clearRows(r)}}
+  else{held(dt);acc+=dt;const c=S.cur;if(c){const grounded=!fits(c.m,c.x,c.y+1);if(grounded){lockT+=dt;if(lockT>=500)lock()}else{lockT=0;while(acc>=speed()){acc-=speed();if(!move(0,1))break}}}}
+ }
+ draw();requestAnimationFrame(loop)}
+
+// keyboard with own auto-repeat
+const keys={};let dasDir=0,dasT=0;
+function held(dt){if(dasDir){dasT+=dt;while(dasT>=45){dasT-=45;move(dasDir,0)}}if(keys.D){keys.Dt=(keys.Dt||0)+dt;while(keys.Dt>=40){keys.Dt-=40;soft()}}}
+addEventListener('keydown',e=>{const k=e.key;if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(k))e.preventDefault();
+ if(k==='Enter'&&S.mode!=='play'){act();return}
+ if(k==='p'||k==='P'||k==='Escape'){pause();return}
+ if(e.repeat)return;
+ if(k==='ArrowLeft'){move(-1,0);dasDir=-1;dasT=-105}
+ else if(k==='ArrowRight'){move(1,0);dasDir=1;dasT=-105}
+ else if(k==='ArrowDown'){soft();keys.D=true;keys.Dt=-110}
+ else if(k==='ArrowUp'||k==='x'||k==='X')turn(1);
+ else if(k==='z'||k==='Z'||k==='y'||k==='Y'||k==='Control')turn(-1);
+ else if(k===' ')hard()});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft'&&dasDir<0)dasDir=0;if(e.key==='ArrowRight'&&dasDir>0)dasDir=0;if(e.key==='ArrowDown')keys.D=false});
+addEventListener('blur',()=>{dasDir=0;keys.D=false;if(S.mode==='play')pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mode==='play')pause()});
+
+// touch pad with hold-to-repeat
+$('pad').querySelectorAll('button').forEach(b=>{let tm=null;const a=b.dataset.a;const fire=()=>{if(a==='L')move(-1,0);else if(a==='R')move(1,0);else if(a==='D')soft();else if(a==='U')turn(1);else hard()};
+ const stop=()=>{clearTimeout(tm);clearInterval(tm);tm=null};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();if(S.mode!=='play')return;fire();if('LRD'.includes(a)){tm=setTimeout(()=>{tm=setInterval(fire,a==='D'?40:55)},170)}});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));b.addEventListener('contextmenu',e=>e.preventDefault())});
+
+// gestures on the board: drag to move, tap to rotate, flick down to drop
+let g=null;
+cv.addEventListener('pointerdown',e=>{if(S.mode!=='play')return;cv.setPointerCapture(e.pointerId);g={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),moved:false}});
+cv.addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(Math.abs(dx)>=cell*.9){const n=Math.trunc(dx/(cell*.9));for(let i=0;i<Math.abs(n);i++)move(Math.sign(n),0);g.x+=n*cell*.9;g.moved=true}if(dy>=cell){const n=Math.floor(dy/cell);for(let i=0;i<n;i++)soft();g.y+=n*cell;g.moved=true}});
+cv.addEventListener('pointerup',e=>{if(!g)return;const dt=performance.now()-g.t,dy=e.clientY-g.sy,dx=e.clientX-g.sx;if(!g.moved&&dt<300&&Math.abs(dx)<10&&Math.abs(dy)<10)turn(1);else if(dy>cell*2&&dy/dt>.9&&Math.abs(dy)>Math.abs(dx)*1.5)hard();g=null});
+cv.addEventListener('pointercancel',()=>{g=null});
+
+function act(){if(S.mode==='pause')pause();else newGame()}
+$('ovB').addEventListener('click',act);
+$('bP').addEventListener('click',e=>{pause();e.currentTarget.blur()});
+$('bN').addEventListener('click',e=>{newGame();e.currentTarget.blur()});
+
+window.claude?.hot?.snapshot?.(()=>({b:S.b,bag:S.bag,sc:S.sc,ln:S.ln,lv:S.lv,mode:S.mode==='play'?'pause':S.mode,cur:S.cur,nxt:S.nxt}));
+function start(d){
+ if(d&&d.b&&d.mode&&d.mode!=='demo'){S={b:d.b,bag:d.bag||bag(),sc:d.sc||0,ln:d.ln||0,lv:d.lv||1,mode:d.mode,cur:d.cur,nxt:d.nxt};
+  if(S.mode==='pause')showOv('Pause','Dein Spiel ist noch da. Weiter mit P oder dem Knopf.','Weiter');else if(S.mode==='over')showOv('Tempel voll!',`${fmt(S.sc)} Punkte.`,'Nochmal')}
+ else{fresh('demo');S.b=demo();S.cur=piece('T');S.cur.m=rot(S.cur.m,2);S.cur.r=2;S.cur.x=2;S.cur.y=12;S.nxt=null}
+ ui();fit();requestAnimationFrame(loop)}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
