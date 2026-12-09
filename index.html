@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lennox Dojo">
 <meta name="theme-color" content="#0b1026">
-<meta name="description" content="Lennox Dojo – 14 Lern- und Ninja-Spiele für Kinder">
+<meta name="description" content="Lennox Dojo – 15 Lern- und Ninja-Spiele für Kinder">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -93,6 +93,7 @@ body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;backgrou
 .theme-compare{--c1:#A3E635;--c2:#3F8F1E;}
 .theme-klotzfall{--c1:#FF6A5C;--c2:#B4161F;}
 .theme-gipfel{--c1:#9BE7FF;--c2:#2F7FC1;}
+.theme-flipper{--c1:#FFD86B;--c2:#D9480F;}
 /* Arcade – breite Karten */
 .games-grid.arcade .game-card{flex-direction:row;align-items:center;text-align:left;padding:14px 16px;gap:14px;min-height:112px;}
 .games-grid.arcade .game-card::before{inset:0;height:auto;background:radial-gradient(80% 140% at 0% 50%,var(--c1) 0%,transparent 70%);opacity:.25;}
@@ -534,8 +535,8 @@ h1.rtitle{font-weight:400;}
       <h1 class="hub-title">DOJO</h1>
       <div class="hub-band"></div>
     </div>
-    <p class="hub-sub"><b>14 Ninja-Trainings</b> für kluge Köpfe und schnelle Finger</p>
-    <div class="hub-stats"><span class="hub-stat">🥷 <b>14</b> Spiele</span><span class="hub-stat">📜 <b>1000+</b> Aufgaben</span><span class="hub-stat">📶 Offline spielbar</span></div>
+    <p class="hub-sub"><b>15 Ninja-Trainings</b> für kluge Köpfe und schnelle Finger</p>
+    <div class="hub-stats"><span class="hub-stat">🥷 <b>15</b> Spiele</span><span class="hub-stat">📜 <b>1000+</b> Aufgaben</span><span class="hub-stat">📶 Offline spielbar</span></div>
     <div class="section-label"><span class="sl-dot">📜</span>Lern-Training</div>
     <div class="games-grid">
       <button class="game-card available theme-words" data-game="words" onclick="show('words')"><div class="game-icon-wrap" aria-hidden="true">📚</div><div class="game-name">Worte</div><div class="game-desc">Fehlende Buchstaben</div><div class="game-meta"><span class="game-badge">🌿 Wald</span><span class="age-tag">5-7 J.</span></div></button>
@@ -555,6 +556,7 @@ h1.rtitle{font-weight:400;}
     <div class="games-grid arcade">
       <button class="game-card available theme-klotzfall" data-game="klotzfall" onclick="location.href='klotzfall.html'"><div class="game-icon-wrap" aria-hidden="true">🧱</div><div class="game-info"><div class="game-name">Klotzfall</div><div class="game-desc">Tempelsteine stapeln</div><div class="game-meta"><span class="game-badge">🏯 Tempel</span><span class="age-tag">6-10 J.</span></div></div><span class="play-arrow" aria-hidden="true">▶</span></button>
       <button class="game-card available theme-gipfel" data-game="gipfelsprung" onclick="location.href='gipfelsprung.html'"><div class="game-icon-wrap" aria-hidden="true">⛰️</div><div class="game-info"><div class="game-name">Gipfelsprung</div><div class="game-desc">Den Eisberg erklimmen</div><div class="game-meta"><span class="game-badge">❄ Gipfel</span><span class="age-tag">5-10 J.</span></div></div><span class="play-arrow" aria-hidden="true">▶</span></button>
+      <button class="game-card available theme-flipper" data-game="flipper" onclick="location.href='flipper.html'"><div class="game-icon-wrap" aria-hidden="true">🐉</div><div class="game-info"><div class="game-name">Drachenflipper</div><div class="game-desc">Laternen im Mondtempel</div><div class="game-meta"><span class="game-badge">🏮 Flipper</span><span class="age-tag">5-10 J.</span></div></div><span class="play-arrow" aria-hidden="true">▶</span></button>
     </div>
     <div class="hub-tagline">Trainiere jeden Tag – werde ein <span>Meister-Ninja</span></div>
   </div>

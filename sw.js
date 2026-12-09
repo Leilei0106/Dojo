@@ -1,11 +1,12 @@
 // Service Worker für Lennox Dojo - macht App offline-fähig
 // Strategie: erst Netzwerk (immer die neueste Version), bei fehlendem Internet der Cache.
-const CACHE_NAME = 'lennox-dojo-v5';
+const CACHE_NAME = 'lennox-dojo-v6';
 const ASSETS = [
   './',
   './index.html',
   './klotzfall.html',
   './gipfelsprung.html',
+  './flipper.html',
   './dojo-fx.js',
   './manifest.json',
   './icon-192.png',

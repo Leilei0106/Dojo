@@ -1,7 +1,7 @@
 {
   "name": "Lennox Dojo",
   "short_name": "Lennox Dojo",
-  "description": "14 Lern- und Ninja-Spiele für junge Ninja",
+  "description": "15 Lern- und Ninja-Spiele für junge Ninja",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
