@@ -1,7 +1,7 @@
 {
   "name": "Ninjago Lennox Dojo",
   "short_name": "Lennox Dojo",
-  "description": "13 Spinjitzu-Herausforderungen für junge Ninja",
+  "description": "14 Spinjitzu-Herausforderungen für junge Ninja",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
