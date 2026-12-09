@@ -3,44 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0A0E1A">
+<meta name="theme-color" content="#0b1026">
 <title>Gipfelsprung</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shojumaru&family=Russo+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#FFC700;--ice:#8fe3ff;--bg:#0A0E1A}
+/* Nachtdojo: Nachthimmel #0b1026 -> #05070f, Indigo #232a5c, Gold #FFC94A, Orange #FF8A1F, Rot #E5383B, Papierweiss #F4F1EA */
+:root{--gold:#FFC94A;--orange:#FF8A1F;--red:#E5383B;--ice:#8fe3ff;--bg:#0b1026;--bg2:#05070f;--indigo:#232a5c;--paper:#F4F1EA;--muted:rgba(244,241,234,.65);--line:rgba(255,201,74,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{height:100%;overflow:hidden;background:radial-gradient(120% 60% at 50% 0%,#1a2150 0%,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2)) var(--bg2);color:var(--paper);font-family:Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 body{display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px 6px;max-width:720px;width:100%;margin:0 auto}
-.back{color:var(--gold);text-decoration:none;font-weight:900;font-size:15px;padding:6px 12px;border:2px solid var(--gold);border-radius:999px;background:rgba(0,0,0,.35);white-space:nowrap}
-h1{flex:1;font:400 clamp(20px,4.6vw,30px)/1 'Russo One',sans-serif;color:var(--gold);letter-spacing:1px;text-shadow:0 2px 0 #7a3b00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mute{background:none;border:2px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;font-size:16px;width:38px;height:34px;cursor:pointer}
-.hud{display:flex;justify-content:space-between;gap:8px;max-width:720px;width:100%;margin:0 auto;padding:0 14px 6px;font-weight:900;font-size:15px}
-.hud span b{color:var(--gold)}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px 8px;max-width:720px;width:100%;margin:0 auto}
+.back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--gold);text-decoration:none;font:400 14px/1 'Russo One',sans-serif;text-transform:uppercase;letter-spacing:1px;padding:8px 16px;border:1.5px solid rgba(255,201,74,.45);border-radius:999px;background:rgba(11,15,34,.85);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:background .15s,border-color .15s}
+.back:hover{background:rgba(35,42,92,.9);border-color:var(--gold)}
+.back:focus-visible,.mute:focus-visible,.card button:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+h1{flex:1;display:flex;align-items:center;justify-content:center;gap:.3em;font:400 clamp(20px,4.6vw,32px)/1 Shojumaru,'Russo One',sans-serif;color:var(--gold);text-shadow:0 2px 0 #7a3f00,0 0 18px rgba(255,201,74,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1 svg{width:1em;height:.8em;flex:none;filter:drop-shadow(0 2px 0 #7a3f00)}
+.mute{display:inline-flex;align-items:center;justify-content:center;background:rgba(11,15,34,.85);border:1.5px solid rgba(255,201,74,.45);color:var(--paper);border-radius:999px;font-size:18px;width:44px;height:44px;cursor:pointer;flex:none}
+.hud{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:6px;max-width:720px;width:100%;margin:0 auto;padding:0 14px 8px;font:400 12px/1 'Russo One',sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.hud>span{display:inline-flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;background:linear-gradient(180deg,#161b3a,#0b0f22);border:1.5px solid var(--line);white-space:nowrap}
+.hud span b{color:var(--gold);font-weight:400;font-size:15px;font-variant-numeric:tabular-nums}
+.hud #lives{font-size:13px;letter-spacing:1px;align-items:center}
 #wrap{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;position:relative;padding:0 8px}
-canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px rgba(143,227,255,.35),0 10px 40px rgba(0,0,0,.6)}
+canvas{display:block;border-radius:18px;box-shadow:0 0 0 1.5px rgba(255,201,74,.35),0 0 0 5px rgba(11,15,34,.9),0 18px 50px rgba(0,0,0,.65)}
 .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px}
 .ov[hidden]{display:none}
-.card{background:linear-gradient(180deg,rgba(26,31,46,.97),rgba(10,14,26,.97));border:2px solid rgba(255,199,0,.5);border-radius:20px;padding:22px 22px 20px;max-width:340px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.7)}
-.card h2{font:400 26px/1.1 'Russo One',sans-serif;color:var(--gold);margin-bottom:10px}
-.card p{font-weight:700;line-height:1.45;color:rgba(255,255,255,.85);margin-bottom:16px;font-size:15px}
-.card button{font:900 18px Nunito,sans-serif;background:linear-gradient(180deg,#FFD84D,#FFB000);color:#2a1700;border:none;border-radius:14px;padding:12px 30px;cursor:pointer;box-shadow:0 4px 0 #a06a00}
-.card button:active{transform:translateY(3px);box-shadow:0 1px 0 #a06a00}
+.card{background:linear-gradient(180deg,#161b3a,#0b0f22);border:1.5px solid var(--line);border-radius:18px;padding:24px 22px 22px;max-width:340px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.card h2{font:400 26px/1.15 Shojumaru,'Russo One',sans-serif;color:var(--gold);margin-bottom:12px;text-shadow:0 2px 0 #7a3f00}
+.card p{font-weight:700;line-height:1.5;color:var(--muted);margin-bottom:18px;font-size:15px}
+.card p b{color:var(--paper)}
+.card p small{font:400 11px/1.4 'Russo One',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.card button{font:400 17px/1 'Russo One',sans-serif;text-transform:uppercase;letter-spacing:1px;background:linear-gradient(180deg,var(--gold),var(--orange));color:#2a1400;border:none;border-radius:14px;padding:16px 30px;min-height:52px;cursor:pointer;box-shadow:0 4px 0 #9a4a00,0 8px 18px rgba(255,138,31,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.card button:active{transform:translateY(3px);box-shadow:0 1px 0 #9a4a00}
 .pad{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:720px;width:100%;margin:0 auto;padding:10px 14px 14px}
 .pad .lr{display:flex;gap:12px}
-.pad button{font:900 28px Nunito,sans-serif;color:#fff;border:none;border-radius:18px;width:78px;height:68px;background:linear-gradient(180deg,#2b3550,#1a2034);box-shadow:0 5px 0 #0b0f1c,inset 0 1px 0 rgba(255,255,255,.15);touch-action:none}
-.pad button.on{transform:translateY(4px);box-shadow:0 1px 0 #0b0f1c}
-.pad .jump{width:130px;background:linear-gradient(180deg,#FFD84D,#FFB000);color:#2a1700;box-shadow:0 5px 0 #a06a00;font-size:20px}
-.pad .jump.on{box-shadow:0 1px 0 #a06a00}
+.pad button{display:flex;align-items:center;justify-content:center;color:var(--gold);border:1.5px solid rgba(255,201,74,.45);border-radius:18px;width:78px;height:68px;background:linear-gradient(180deg,#1d2350,#0f1430);box-shadow:0 5px 0 #05070f,inset 0 1px 0 rgba(255,255,255,.08);touch-action:none;cursor:pointer}
+.pad button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pad button.on{transform:translateY(4px);box-shadow:0 1px 0 #05070f}
+.pad .jump{width:140px;gap:8px;background:linear-gradient(180deg,var(--gold),var(--orange));border-color:transparent;color:#2a1400;box-shadow:0 5px 0 #9a4a00,inset 0 1px 0 rgba(255,255,255,.5);font:400 17px/1 'Russo One',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.pad .jump svg{width:24px;height:24px}
+.pad .jump.on{box-shadow:0 1px 0 #9a4a00}
+@media(max-width:420px){.back{padding:8px 12px;font-size:12px}.hud{font-size:10px;gap:4px;padding-left:10px;padding-right:10px}.hud>span{padding:6px 8px;gap:4px}.hud span b{font-size:13px}.hud #lives{font-size:11px;letter-spacing:0}}
+@media(min-width:700px) and (pointer:coarse){.pad button{width:96px;height:76px}.pad .jump{width:180px}}
 @media(hover:hover) and (pointer:fine){.pad{display:none}}
 </style>
 </head>
 <body>
 <header>
   <a class="back" href="./index.html" aria-label="Zurück zum Dojo">← Dojo</a>
-  <h1>⛰️ Gipfelsprung</h1>
+  <h1><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M1 23L11 6l4 6 3-4 11 15z" fill="#232a5c" stroke="#FFC94A" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.2 11L11 6l2.8 4.2-1.6 1.4L11 10.4 9.6 12z" fill="#F4F1EA"/><path d="M18 8l2 2.6-1 .9-1-.8-1 .9-.8-1z" fill="#F4F1EA"/></svg>Gipfelsprung</h1>
   <button class="mute" id="mute" aria-label="Ton an oder aus">🔊</button>
 </header>
 <div class="hud"><span>Punkte <b id="sc">0</b></span><span>Berg <b id="lv">1</b></span><span id="lives">❤️❤️❤️</span><span>Rekord <b id="best">0</b></span></div>
@@ -49,8 +65,8 @@ canvas{display:block;border-radius:14px;box-shadow:0 0 0 2px rgba(143,227,255,.3
   <div class="ov" id="ov"><div class="card"><h2 id="ovT">Gipfelsprung</h2><p id="ovP"></p><button id="ovB">Los geht's!</button></div></div>
 </div>
 <div class="pad">
-  <div class="lr"><button data-k="left" aria-label="Links">◀</button><button data-k="right" aria-label="Rechts">▶</button></div>
-  <button class="jump" data-k="jump" aria-label="Springen">⬆ Springen</button>
+  <div class="lr"><button data-k="left" aria-label="Links"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-k="right" aria-label="Rechts"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <button class="jump" data-k="jump" aria-label="Springen"><svg viewBox="0 0 24 24"><path d="M6 13l6-6 6 6M12 7v12"/></svg>Springen</button>
 </div>
 <script>
 'use strict';
@@ -169,7 +185,7 @@ function saveBest(){if(score>best){best=score;try{localStorage.setItem('gipfelsp
 function win(){state='win';sfx.win();const bonus=500*lvl;score+=bonus;updHud();saveBest();
   showOv('Gipfel erreicht!',`Du hast die Schriftrolle geholt! +${bonus} Bonus.<br>Der nächste Berg ist höher und wilder.`,'Nächster Berg',()=>{lvl++;build();state='play'})}
 function gameOver(){state='over';const rec=saveBest();
-  showOv('Ausgerutscht!',`${score} Punkte auf Berg ${lvl}.`+(rec&&score>0?'<br><b style="color:#FFC700">Neuer Rekord!</b>':''),'Nochmal',()=>{lvl=1;score=0;lives=3;build();state='play'})}
+  showOv('Ausgerutscht!',`${score} Punkte auf Berg ${lvl}.`+(rec&&score>0?'<br><b style="color:#FFC94A">Neuer Rekord!</b>':''),'Nochmal',()=>{lvl=1;score=0;lives=3;build();state='play'})}
 function showOv(t,html,btn,fn){$('ovT').textContent=t;$('ovP').innerHTML=html;$('ovB').textContent=btn;$('ov').hidden=false;$('ovB').onclick=()=>{$('ov').hidden=true;keys.jump=false;jumpBuf=0;fn()}}
 function togglePause(){if(state==='play'){state='pause';showOv('Pause','Kurz durchatmen, junger Ninja.','Weiter',()=>{state='play'})}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)togglePause()});
@@ -179,11 +195,11 @@ function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r)
 const stars=[...Array(40)].map(()=>({x:Math.random()*W,y:Math.random(),s:Math.random()*1.6+.4}));
 function drawBg(){
   const prog=camY/Math.max(1,ROWS*TH-viewH);
-  const g=cx.createLinearGradient(0,0,0,viewH);g.addColorStop(0,'#070a18');g.addColorStop(.6,'#16224a');g.addColorStop(1,'#2b3f78');cx.fillStyle=g;cx.fillRect(0,0,W,viewH);
+  const g=cx.createLinearGradient(0,0,0,viewH);g.addColorStop(0,'#05070f');g.addColorStop(.55,'#0b1026');g.addColorStop(1,'#232a5c');cx.fillStyle=g;cx.fillRect(0,0,W,viewH);
   for(const s of stars){cx.globalAlpha=.4+.4*Math.sin(time*2+s.x);cx.fillStyle='#fff';cx.fillRect(s.x,s.y*viewH*.7,s.s,s.s)}cx.globalAlpha=1;
-  cx.fillStyle='#fff6d0';cx.beginPath();cx.arc(W-70,60+prog*30,22,0,7);cx.fill();cx.fillStyle='#16224a';cx.beginPath();cx.arc(W-61,54+prog*30,19,0,7);cx.fill();
+  {const my=60+prog*30,mg=cx.createRadialGradient(W-70,my,10,W-70,my,60);mg.addColorStop(0,'rgba(255,201,74,.22)');mg.addColorStop(1,'rgba(255,201,74,0)');cx.fillStyle=mg;cx.fillRect(W-130,my-60,120,120);cx.save();cx.beginPath();cx.arc(W-70,my,22,0,Math.PI*2);cx.clip();cx.fillStyle='#FFE6A8';cx.beginPath();cx.rect(W-100,my-30,60,60);cx.arc(W-61,my-6,19,0,Math.PI*2);cx.fill('evenodd');cx.restore()}
   const par=(off,col,amp,base)=>{cx.fillStyle=col;cx.beginPath();cx.moveTo(0,viewH);for(let x=0;x<=W;x+=24){cx.lineTo(x,base+((1-prog)*off)+Math.sin(x*.021+amp)*28+Math.sin(x*.05+amp*2)*10)}cx.lineTo(W,viewH);cx.fill()};
-  par(120,'#1c2b55',1,viewH*.55);par(200,'#22346a',3,viewH*.72);
+  par(120,'#161c45',1,viewH*.55);par(200,'#1d2456',3,viewH*.72);
 }
 function drawTiles(){const r0=Math.max(0,Math.floor(camY/TH)),r1=Math.min(ROWS-1,Math.ceil((camY+viewH)/TH));
   for(let r=r0;r<=r1;r++)for(let c=0;c<COLS;c++){const t=G[r][c];if(!t)continue;const x=c*TW,y=r*TH;
@@ -196,14 +212,14 @@ function drawNinja(){const x=p.x,y=p.y,f=p.face;if(p.inv>0&&Math.floor(p.inv*12)
   cx.save();cx.translate(x+p.w/2,y);cx.scale(f,1);
   const run=p.ground&&Math.abs(p.vx)>20,leg=run?Math.sin(p.anim*.12)*5:0;
   // Stirnband-Bänder
-  const wave=Math.sin(time*14)*3;cx.strokeStyle='#e63946';cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.moveTo(-7,6);cx.quadraticCurveTo(-14,4+wave,-19,8-wave);cx.moveTo(-7,7);cx.quadraticCurveTo(-13,10+wave,-18,13);cx.stroke();
+  const wave=Math.sin(time*14)*3;cx.strokeStyle='#E5383B';cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.moveTo(-7,6);cx.quadraticCurveTo(-14,4+wave,-19,8-wave);cx.moveTo(-7,7);cx.quadraticCurveTo(-13,10+wave,-18,13);cx.stroke();
   // Beine
   cx.fillStyle='#14182b';if(p.ground){cx.fillRect(-6+leg*.6,22,5,6);cx.fillRect(1-leg*.6,22,5,6)}else{cx.fillRect(-7,20,5,6);cx.fillRect(3,18,5,6)}
   // Körper
-  cx.fillStyle='#24427a';rr(-8,11,16,13,4);cx.fill();cx.fillStyle='#FFC700';cx.fillRect(-8,18,16,3);
+  cx.fillStyle='#24427a';rr(-8,11,16,13,4);cx.fill();cx.fillStyle='#FFC94A';cx.fillRect(-8,18,16,3);
   // Kopf
   cx.fillStyle='#24427a';rr(-8,0,16,13,6);cx.fill();cx.fillStyle='#f6d2a8';rr(-3,4,10,5,2);cx.fill();cx.fillStyle='#14182b';cx.fillRect(1,5,2,3);cx.fillRect(4.5,5,2,3);
-  cx.fillStyle='#e63946';cx.fillRect(-8,2,16,3);
+  cx.fillStyle='#E5383B';cx.fillRect(-8,2,16,3);
   // Arm
   cx.fillStyle='#1d3566';if(!p.ground){cx.fillRect(4,8,4,8)}else cx.fillRect(3,13,5,7);
   cx.restore()}
@@ -214,19 +230,19 @@ function drawEnemy(e){cx.save();cx.translate(e.x+e.w/2,e.y+e.h/2+e.dy);if(e.dead
   cx.fillStyle='#ff8fa3';cx.fillRect(-2+d,3,4,2);cx.restore()}
 function drawGem(g){if(g.got)return;const y=g.y+Math.sin(g.t*3)*3;cx.save();cx.translate(g.x,y);cx.fillStyle='#ff5fa2';cx.beginPath();cx.moveTo(0,-8);cx.lineTo(7,-2);cx.lineTo(0,8);cx.lineTo(-7,-2);cx.closePath();cx.fill();cx.fillStyle='#ffc2dc';cx.beginPath();cx.moveTo(0,-8);cx.lineTo(3,-2);cx.lineTo(-3,-2);cx.closePath();cx.fill();cx.restore()}
 function drawScroll(){if(scroll.got)return;const y=scroll.y+Math.sin(time*2.5)*4;cx.save();cx.translate(scroll.x,y);
-  cx.globalAlpha=.35+.2*Math.sin(time*4);cx.fillStyle='#FFC700';cx.beginPath();cx.arc(0,0,26,0,7);cx.fill();cx.globalAlpha=1;
-  cx.fillStyle='#f4e3b5';cx.fillRect(-12,-9,24,18);cx.fillStyle='#b5651d';cx.fillRect(-15,-11,4,22);cx.fillRect(11,-11,4,22);cx.fillStyle='#e63946';cx.fillRect(-12,-2,24,4);cx.restore();
-  cx.fillStyle='rgba(255,199,0,.9)';cx.font='900 12px Nunito,sans-serif';cx.textAlign='center';cx.fillText('GIPFEL',scroll.x,scroll.y-30)}
+  cx.globalAlpha=.35+.2*Math.sin(time*4);cx.fillStyle='#FFC94A';cx.beginPath();cx.arc(0,0,26,0,7);cx.fill();cx.globalAlpha=1;
+  cx.fillStyle='#f4e3b5';cx.fillRect(-12,-9,24,18);cx.fillStyle='#b5651d';cx.fillRect(-15,-11,4,22);cx.fillRect(11,-11,4,22);cx.fillStyle='#E5383B';cx.fillRect(-12,-2,24,4);cx.restore();
+  cx.fillStyle='rgba(255,201,74,.95)';cx.font="400 12px 'Russo One',Nunito,sans-serif";cx.textAlign='center';cx.fillText('GIPFEL',scroll.x,scroll.y-30)}
 function drawIce(ic){cx.save();const sx=ic.t>0?Math.sin(time*60)*1.5:0;cx.translate(ic.x+sx,ic.y);cx.fillStyle='#c9f3ff';cx.beginPath();cx.moveTo(-6,0);cx.lineTo(6,0);cx.lineTo(0,18);cx.closePath();cx.fill();cx.fillStyle='#fff';cx.fillRect(-3,1,2,7);cx.restore()}
 function draw(){
   cx.setTransform(scale*dpr,0,0,scale*dpr,0,0);drawBg();
   const sh=shake>0?rnd(-3,3):0;cx.save();cx.translate(sh,-Math.round(camY));
   drawTiles();gems.forEach(drawGem);drawScroll();icicles.forEach(drawIce);enemies.forEach(drawEnemy);drawNinja();
   for(const q of parts){cx.globalAlpha=Math.max(0,q.l);cx.fillStyle=q.col;cx.fillRect(q.x,q.y,q.s,q.s)}cx.globalAlpha=1;
-  cx.font='900 14px Nunito,sans-serif';cx.textAlign='center';for(const q of pops){cx.globalAlpha=Math.max(0,q.l);cx.fillStyle='#FFC700';cx.fillText(q.t,q.x,q.y)}cx.globalAlpha=1;
+  cx.font="400 14px 'Russo One',Nunito,sans-serif";cx.textAlign='center';for(const q of pops){cx.globalAlpha=Math.max(0,q.l);cx.fillStyle='#FFC94A';cx.fillText(q.t,q.x,q.y)}cx.globalAlpha=1;
   cx.restore();
   // Höhenleiste
-  const fl=Math.max(0,Math.round((rowOf(0)*TH-(p.y+p.h))/(FLOOR*TH)));cx.fillStyle='rgba(0,0,0,.45)';rr(8,8,78,24,12);cx.fill();cx.fillStyle='#fff';cx.font='900 13px Nunito,sans-serif';cx.textAlign='left';cx.fillText(`⛰ ${fl} / ${N}`,18,25);
+  const fl=Math.max(0,Math.round((rowOf(0)*TH-(p.y+p.h))/(FLOOR*TH)));cx.fillStyle='rgba(11,15,34,.85)';rr(8,8,84,26,13);cx.fill();cx.strokeStyle='rgba(255,201,74,.45)';cx.lineWidth=1.5;cx.stroke();cx.fillStyle='#FFC94A';cx.font="400 13px 'Russo One',Nunito,sans-serif";cx.textAlign='left';cx.fillText(`▲ ${fl} / ${N}`,20,26);
 }
 
 // ---------- Größe & Schleife ----------

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><clipPath id="r"><rect width="512" height="512" rx="112"/></clipPath>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#26306b"/>
+      <stop offset="0.55" stop-color="#121735"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE27A"/>
+      <stop offset="0.6" stop-color="#FFB224"/>
+      <stop offset="1" stop-color="#FF6A1A"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3150"/>
+      <stop offset="1" stop-color="#0b0e1c"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4a4a"/>
+      <stop offset="1" stop-color="#b3121f"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#r)"><rect width="512" height="512" fill="url(#bg)"/>
+  <!-- sun halo -->
+  <circle cx="256" cy="232" r="190" fill="#FF9A1F" opacity="0.10"/><circle cx="256" cy="232" r="172" fill="#FFB224" opacity="0.16"/>
+  <circle cx="256" cy="232" r="158" fill="url(#sun)"/>
+  <!-- mountain ridge -->
+  <path d="M0 400 L96 318 L150 352 L210 300 L256 330 L302 300 L362 352 L416 318 L512 400 L512 512 L0 512 Z" fill="#232a5c"/><path d="M0 446 L130 380 L256 430 L382 380 L512 446 L512 512 L0 512 Z" fill="#0b0f22"/>
+  <!-- headband tails -->
+  <path d="M352 236 C395 226 420 240 446 268 C420 258 398 256 374 262 Z" fill="url(#band)"/>
+  <path d="M350 250 C388 262 404 290 414 326 C396 300 376 288 356 280 Z" fill="#c8182a"/>
+  <!-- ninja head -->
+  <ellipse cx="256" cy="392" rx="120" ry="14" fill="#000" opacity="0.35"/>
+  <path d="M256 128 C330 128 372 182 372 256 C372 330 324 392 256 392 C188 392 140 330 140 256 C140 182 182 128 256 128 Z" fill="url(#head)"/>
+  <path d="M196 156 C226 138 280 136 312 152 C280 146 228 150 196 172 Z" fill="#fff" opacity="0.10"/>
+  <!-- headband -->
+  <path d="M146 214 C190 196 322 196 366 214 L370 244 C326 228 186 228 142 244 Z" fill="url(#band)"/>
+  <circle cx="362" cy="236" r="13" fill="#b3121f"/>
+  <!-- eye opening -->
+  <path d="M168 262 C210 248 302 248 344 262 C340 296 300 306 256 306 C212 306 172 296 168 262 Z" fill="#f2c9a0"/>
+  <!-- eyes -->
+  <g filter="url(#glow)">
+    <path d="M196 276 C210 266 230 266 242 278 C228 290 208 290 196 276 Z" fill="#141826"/>
+    <path d="M270 278 C282 266 302 266 316 276 C304 290 284 290 270 278 Z" fill="#141826"/>
+  </g>
+  <circle cx="224" cy="276" r="4" fill="#fff"/>
+  <circle cx="294" cy="276" r="4" fill="#fff"/>
+  <!-- brows -->
+  <path d="M190 262 L240 268" stroke="#0b0e1c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M322 262 L272 268" stroke="#0b0e1c" stroke-width="7" stroke-linecap="round"/>
+
+</g></svg>
