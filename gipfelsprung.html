@@ -172,6 +172,7 @@ const REDUCED = !!FX.reduceMotion;
 
 /* ---------- Spielfeld & Physik ---------- */
 const TW = 32, TH = 24, COLS = 10, W = COLS * TW;   // Kachelgroesse, 10 Spalten = 320 px logische Breite (groessere Figuren auf dem Handy)
+const HUD_H = 46;                                    // Anzeigeleiste oben: darunter beginnt die Spielwelt, nichts wird verdeckt
 const FLOOR = 4;                                     // eine Etage = 4 Reihen = 96 px
 const PHYS = {
   grav: 1800, jump: -640, run: 150, air: 138, maxFall: 720,
@@ -188,19 +189,19 @@ const SWORD = { dur:.22, active:.15, cool:.30, reach:50, buffer:.14, hitstop:.06
    foes: Gegnertypen pro Berg (ball = Schneeball, ghost = Eisgeist, crab = Schneekrabbe) */
 const LEVELS = [
   { name:'Schneehügel', tod:'Morgengrauen', floors:6, foes:['ball'], espeed:32, stones:0, holes:.6, icicles:null, par:45,
-    sky:['#4b4fb0','#a77fd6','#ffc196'], far:'#a596dc', mid:'#8577c8', near:'#6658ad', body:'sun', bodyCol:'#ffe1b0', bodyY:.3,
-    starsA:.3, snow:16, clouds:'rgba(255,228,240,.5)', ice:['#f2fcff','#a8e8ff','#52b6e4'], ui:['#6b4f93','#c4728a'] },
+    sky:['#2c2f7a','#5a4fa6','#8a5084'], far:'#443d7c', near:'#2e295c', cap:'#ad94c2', haze:'#8a5084', body:'sun', bodyCol:'#ffc49a', bodyY:.64,
+    starsA:.3, snow:16, clouds:'rgba(255,200,230,.11)', ice:['#f2fcff','#a8e8ff','#52b6e4'], ui:['#6b4f93','#c4728a'] },
   { name:'Frostgrat', tod:'Sonniger Tag', floors:8, foes:['ball','ball'], espeed:40, stones:1, holes:.45, icicles:null, par:65,
-    sky:['#2a7fe0','#62bcff','#dcf4ff'], far:'#b6d6f6', mid:'#8db7e8', near:'#6a96d6', body:'sun', bodyCol:'#fff6cf', bodyY:.12,
-    starsA:0, snow:8, clouds:'rgba(255,255,255,.88)', ice:['#f6fdff','#b0ecff','#4cb2e6'], ui:['#3f8fd6','#1f5fae'] },
+    sky:['#1c56b0','#2860b0','#2a5ca4'], far:'#22467c', near:'#193666', cap:'#7a9ccc', haze:'#2a5ca4', body:'sun', bodyCol:'#ffe79a', bodyY:.2,
+    starsA:0, snow:8, clouds:'rgba(200,225,255,.1)', ice:['#f6fdff','#b0ecff','#4cb2e6'], ui:['#3f8fd6','#1f5fae'] },
   { name:'Kristallwand', tod:'Abendrot', floors:10, foes:['ball','ghost','ball'], espeed:48, stones:1, holes:.4, icicles:[4.6,7.4], par:85,
-    sky:['#4e2a86','#d4567c','#ffb35c'], far:'#c27896', mid:'#a0507e', near:'#7a3670', body:'sun', bodyCol:'#ffc463', bodyY:.5,
-    starsA:.25, snow:14, clouds:'rgba(255,205,180,.45)', ice:['#fff0ff','#d6ceff','#7f90ea'], ui:['#a3405e','#5a2148'] },
+    sky:['#3c2070','#7a3470','#9a4462'], far:'#62305e', near:'#44224c', cap:'#c8969f', haze:'#9a4462', body:'sun', bodyCol:'#ffb060', bodyY:.64,
+    starsA:.25, snow:14, clouds:'rgba(255,190,170,.11)', ice:['#fff0ff','#d6ceff','#7f90ea'], ui:['#a3405e','#5a2148'] },
   { name:'Sturmspitze', tod:'Mondnacht', floors:12, foes:['ball','crab','ghost','ball'], espeed:56, stones:1, holes:.35, icicles:[3.3,5.8], par:105,
-    sky:['#141b52','#2b3a94','#5867c4'], far:'#4a58a8', mid:'#3a4796', near:'#2c387e', body:'moon', bodyCol:'#FFE9B0', bodyY:.14,
+    sky:['#141b52','#2b3a94','#4a58b0'], far:'#2c377a', near:'#1d2560', cap:'#98a8e0', haze:'#4a58b0', body:'moon', bodyCol:'#FFE9B0', bodyY:.14,
     starsA:1, snow:42, wind:40, ice:['#e6faff','#96e6ff','#3aa6dc'], ui:['#232a5c','#0b1026'] },
   { name:'Polarlicht-Gipfel', tod:'Polarnacht', floors:14, foes:['ball','crab','ghost','crab','ghost'], espeed:64, stones:2, holes:.3, icicles:[2.5,4.6], par:125,
-    sky:['#071a3a','#0f4466','#1f7a86'], far:'#2a7488', mid:'#1d5e76', near:'#164a64', body:'moon', bodyCol:'#eefaff', bodyY:.1,
+    sky:['#071a3a','#0d3c5e','#145868'], far:'#143f56', near:'#0e2e44', cap:'#78aeae', haze:'#145868', body:'moon', bodyCol:'#eefaff', bodyY:.1,
     starsA:1, snow:24, aurora:true, ice:['#eafff8','#94f7da','#2cb6a6'], ui:['#0e5a5c','#061a2c'] }
 ];
 const FOE = {
@@ -375,7 +376,7 @@ function buildLevel(i){
   stats = { time:0, gems:0, gemsTotal:gems.length, blocks:0, bonks:0, slain:0, icicles:0, hits:0, maxFloor:0, half:false, allGems:false };
   hitstop = 0;
   iceT = L.icicles ? rnd(L.icicles[0], L.icicles[1]) + 2 : 0;
-  camMax = Math.max(0, ROWS * TH - viewH);
+  camMax = Math.max(0, ROWS * TH - playH());
   camY = camMax;
   tiles = makeTiles(L);
   ridges = makeRidges(i);
@@ -696,7 +697,7 @@ function updatePickups(dt){
   for(const g of gems){
     if(g.got) continue;
     g.t += dt;
-    if(doSpark && Math.random() < .35 && g.y > camY && g.y < camY + viewH) parts.push(mkPart(g.x + rnd(-8, 8), g.y + rnd(-10, 8), 'twinkle'));
+    if(doSpark && Math.random() < .35 && g.y > camY && g.y < camY + playH()) parts.push(mkPart(g.x + rnd(-8, 8), g.y + rnd(-10, 8), 'twinkle'));
     if(state === 'play' && Math.abs(g.x - (p.x + p.w / 2)) < 18 && Math.abs(g.y - (p.y + p.h / 2)) < 22) collectGem(g);
   }
   if(state === 'play' && !scroll.got && Math.abs(scroll.x - (p.x + p.w / 2)) < 24 && Math.abs(scroll.y - (p.y + p.h / 2)) < 28) reachSummit();
@@ -705,7 +706,7 @@ function updatePickups(dt){
 function updateCamera(dt){
   // weiche Kamera mit leichtem Vorausblick nach oben, wenn der Ninja steigt
   const look = p.vy < -100 ? -40 : 0;
-  const ty = clamp(p.y - viewH * .6 + look, 0, camMax);
+  const ty = clamp(p.y - playH() * .6 + look, 0, camMax);
   camY += (ty - camY) * Math.min(1, dt * (ty < camY ? 4 : 6));
 }
 
@@ -716,7 +717,7 @@ function step(dt){
   else if(state === 'clear' || state === 'dead'){
     // Nach Sieg/Niederlage laeuft die Szene kurz weiter, dann kommt der Ergebnis-Bildschirm
     p.vy = Math.min(p.vy + PHYS.grav * dt, PHYS.maxFall); p.vx *= .9;
-    if(state === 'clear'){ p.vy = 0; if(Math.random() < dt * 25) burst(rnd(20, W - 20), camY + rnd(0, viewH * .4), 1, 'confetti'); }
+    if(state === 'clear'){ p.vy = 0; if(Math.random() < dt * 25) burst(rnd(20, W - 20), camY + rnd(0, playH() * .4), 1, 'confetti'); }
     else { p.sx = 1.25; p.sy = .75; }
     p.sx += (1 - p.sx) * Math.min(1, dt * 12); p.sy += (1 - p.sy) * Math.min(1, dt * 12);
     endT -= dt;
@@ -846,72 +847,80 @@ function makeRidges(seed){
   const R = seeded(seed * 97 + 13);
   const layer = (wMin, wMax, hMin, hMax) => {
     const pk = []; let x = -30 - R() * 40;
-    while(x < W + 80){ const w = wMin + R() * (wMax - wMin); pk.push({ x, w, h:hMin + R() * (hMax - hMin), cap:.3 + R() * .14, sk:(R() - .5) * .3 }); x += w * (.42 + R() * .3); }
+    while(x < W + 80){ const w = wMin + R() * (wMax - wMin); pk.push({ x, w, h:hMin + R() * (hMax - hMin), cap:.26 + R() * .1, sk:(R() - .5) * .3 }); x += w * (.5 + R() * .3); }
     return pk;
   };
-  return { far:layer(120, 200, 120, 200), mid:layer(90, 160, 80, 140), near:layer(70, 130, 50, 100),
-           clouds:Array.from({ length:5 }, () => ({ x:R() * W, y:.08 + R() * .4, s:.6 + R() * .7, v:4 + R() * 8 })) };
+  return { far:layer(150, 230, 60, 115), near:layer(110, 180, 34, 72),
+           clouds:Array.from({ length:4 }, () => ({ x:R() * W, y:.1 + R() * .3, s:.6 + R() * .6, v:3 + R() * 6 })) };
 }
 
-function drawRange(peaks, base, col, snow, h){
-  if(base - 210 > h) return;
-  cx.fillStyle = col; cx.fillRect(-10, base - 1, W + 20, Math.max(0, h - base + 2));
-  for(const k of peaks){
-    const ax = k.x + k.sk * k.w, top = base - k.h, l = k.x - k.w / 2, r = k.x + k.w / 2;
-    if(r < -10 || l > W + 10 || top > h) continue;
-    cx.fillStyle = col; cx.beginPath(); cx.moveTo(l, base); cx.lineTo(ax, top); cx.lineTo(r, base); cx.closePath(); cx.fill();
-    cx.fillStyle = 'rgba(10,14,40,.17)'; cx.beginPath(); cx.moveTo(ax, top); cx.lineTo(r, base); cx.lineTo(ax + (r - ax) * .2, base); cx.closePath(); cx.fill();   // Schattenseite
-    // Schneehaube mit Zackenrand
-    const d = k.h * k.cap, t = d / k.h, xl = ax + (l - ax) * t, xr = ax + (r - ax) * t;
-    cx.fillStyle = snow; cx.beginPath(); cx.moveTo(ax, top); cx.lineTo(xl, top + d);
-    for(let i = 1; i < 5; i++) cx.lineTo(xl + (xr - xl) * i / 5, top + d * (i % 2 ? .62 : 1.02));
-    cx.lineTo(xr, top + d); cx.closePath(); cx.fill();
-    cx.fillStyle = 'rgba(80,110,180,.26)'; cx.beginPath(); cx.moveTo(ax, top); cx.lineTo(xr, top + d); cx.lineTo(xl + (xr - xl) * .8, top + d * 1.02); cx.lineTo(ax + (xr - ax) * .12, top + d * .7); cx.closePath(); cx.fill();
+/* Hintergrund-Ketten: einmal je Berg/Groesse in eine Offscreen-Canvas zeichnen,
+   danach jedes Bild nur noch verschoben einblenden (Parallax). Dunkler und ruhiger
+   als das Spielfeld, Schneekappen getoent und halb durchsichtig, unten leichter Dunst. */
+let rangeCache = null;
+function rangeCanvas(peaks, col, cap, capA, haze, hazeA, body, k){
+  const top = Math.ceil(Math.max(...peaks.map(q => q.h))) + 4, ch = top + body;
+  const c = document.createElement('canvas'); c.width = Math.ceil(W * k); c.height = Math.ceil(ch * k);
+  const g = c.getContext('2d'); g.scale(k, k);
+  g.fillStyle = col; g.fillRect(0, top - 1, W, body + 1);
+  for(const q of peaks){
+    const ax = q.x + q.sk * q.w, pt = top - q.h, l = q.x - q.w / 2, r = q.x + q.w / 2;
+    if(r < -10 || l > W + 10) continue;
+    g.fillStyle = col; g.beginPath(); g.moveTo(l, top); g.lineTo(ax, pt); g.lineTo(r, top); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(6,8,24,.16)'; g.beginPath(); g.moveTo(ax, pt); g.lineTo(r, top); g.lineTo(ax + (r - ax) * .25, top); g.closePath(); g.fill();   // Schattenseite
+    const d = q.h * q.cap, xl = ax + (l - ax) * q.cap, xr = ax + (r - ax) * q.cap;          // Schneekappe mit weichem Zackenrand
+    g.globalAlpha = capA; g.fillStyle = cap; g.beginPath(); g.moveTo(ax, pt); g.lineTo(xl, pt + d);
+    for(let i = 1; i < 4; i++) g.lineTo(xl + (xr - xl) * i / 4, pt + d * (i % 2 ? .7 : 1));
+    g.lineTo(xr, pt + d); g.closePath(); g.fill(); g.globalAlpha = 1;
   }
+  const hz = g.createLinearGradient(0, top - 60, 0, top + body * .5);           // Dunst zum Fuss der Kette hin
+  hz.addColorStop(0, 'rgba(0,0,0,0)'); hz.addColorStop(1, haze);
+  g.globalAlpha = hazeA; g.fillStyle = hz; g.fillRect(0, 0, W, ch); g.globalAlpha = 1;
+  return { c, top, ch };
+}
+function ensureRanges(){
+  const k = scale * dpr, key = levelIdx + '|' + k + '|' + viewH;
+  if(rangeCache && rangeCache.key === key) return rangeCache;
+  const lv = L, h = viewH;
+  const sky = document.createElement('canvas'); sky.width = Math.ceil(W * k); sky.height = Math.ceil(h * k);   // Himmelsverlauf ebenfalls vorzeichnen
+  const sg = sky.getContext('2d'), g = sg.createLinearGradient(0, 0, 0, sky.height);
+  g.addColorStop(0, lv.sky[0]); g.addColorStop(.5, lv.sky[1]); g.addColorStop(.85, lv.sky[2]);
+  sg.fillStyle = g; sg.fillRect(0, 0, sky.width, sky.height);
+  rangeCache = { key, sky,
+    far:rangeCanvas(ridges.far, lv.far, lv.cap, .4, lv.haze, .28, Math.ceil(h * .32), k),
+    near:rangeCanvas(ridges.near, lv.near, lv.cap, .36, lv.near, 0, Math.ceil(h * .2), k) };
+  return rangeCache;
 }
 
 function drawSky(){
   const lv = L, h = viewH, climb = camMax - camY;   // wie weit die Kamera schon gestiegen ist
-  const g = cx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, lv.sky[0]); g.addColorStop(.55, lv.sky[1]); g.addColorStop(1, lv.sky[2]);
-  cx.fillStyle = g; cx.fillRect(0, 0, W, h);
+  const rc = ensureRanges(), k = scale * dpr, dh = cv.height;
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(rc.sky, 0, 0); cx.restore();
   // Sterne
   if(lv.starsA){
     cx.fillStyle = '#fff';
     for(let i = 0; i < 46; i++){
-      const sx = (i * 89.7) % W, sy = ((i * 53.3) % (h * .7) + climb * .03) % (h * .75), tw = REDUCED ? .7 : .45 + .45 * Math.sin(time * 2 + i);
-      cx.globalAlpha = lv.starsA * tw; const s = i % 5 === 0 ? 2.2 : 1.3; cx.fillRect(sx, sy, s, s);
+      const sx = (i * 89.7) % W, sy = ((i * 53.3) % (h * .6) + climb * .03) % (h * .65), tw = REDUCED ? .7 : .45 + .45 * Math.sin(time * 2 + i);
+      cx.globalAlpha = lv.starsA * tw * .8; const s = i % 5 === 0 ? 2 : 1.2; cx.fillRect(sx, sy, s, s);
     }
     cx.globalAlpha = 1;
   }
-  // Polarlicht
-  if(lv.aurora){
-    cx.save(); cx.globalCompositeOperation = 'lighter';
-    for(let b = 0; b < 3; b++){
-      const ag = cx.createLinearGradient(0, 30, 0, 220), tt = REDUCED ? 0 : time;
-      ag.addColorStop(0, 'rgba(80,255,190,0)'); ag.addColorStop(.5, b === 1 ? 'rgba(160,120,255,.26)' : 'rgba(80,255,190,.28)'); ag.addColorStop(1, 'rgba(80,255,190,0)');
-      cx.fillStyle = ag; cx.beginPath(); cx.moveTo(0, 220);
-      for(let x = 0; x <= W; x += 16) cx.lineTo(x, 70 + b * 28 + Math.sin(x * .02 + tt * .5 + b * 2) * 26 + Math.sin(x * .05 - tt * .3) * 10);
-      cx.lineTo(W, 220); cx.closePath(); cx.fill();
-    }
-    cx.restore();
-  }
-  // Sonne oder Mond mit Lichtschimmer
-  const by = h * lv.bodyY + climb * .05, bx = W - 70, sun = lv.body === 'sun';
-  const glow = cx.createRadialGradient(bx, by, 8, bx, by, 120);
-  glow.addColorStop(0, sun ? 'rgba(255,235,170,.7)' : 'rgba(255,236,190,.4)'); glow.addColorStop(.4, sun ? 'rgba(255,220,150,.22)' : 'rgba(200,220,255,.12)'); glow.addColorStop(1, 'rgba(255,220,150,0)');
-  cx.fillStyle = glow; cx.fillRect(bx - 120, by - 120, 240, 240);
+  // Sonne oder Mond mit sanftem Schimmer (gedaempft, damit Eisbloecke davor klar abstehen)
+  const by = Math.max(HUD_H + 26, h * lv.bodyY) + climb * .05, bx = W - 70, sun = lv.body === 'sun';   // nie unter der Anzeigeleiste
+  const glow = cx.createRadialGradient(bx, by, 6, bx, by, 90);
+  glow.addColorStop(0, sun ? `rgba(255,210,150,${lv.bodyY < .4 ? .12 : .24})` : `rgba(220,230,255,${lv.aurora ? .05 : .12})`); glow.addColorStop(1, 'rgba(255,220,150,0)');
+  cx.fillStyle = glow; cx.fillRect(bx - 90, by - 90, 180, 180);
   if(sun){
-    cx.save(); cx.translate(bx, by); cx.rotate(REDUCED ? 0 : time * .08); cx.fillStyle = 'rgba(255,240,190,.16)';
-    for(let i = 0; i < 12; i++){ cx.rotate(Math.PI / 6); cx.beginPath(); cx.moveTo(-5, 34); cx.lineTo(5, 34); cx.lineTo(0, 92); cx.closePath(); cx.fill(); }
+    cx.save(); cx.translate(bx, by); cx.rotate(REDUCED ? 0 : time * .08); cx.fillStyle = lv.bodyY < .4 ? 'rgba(255,230,180,.05)' : 'rgba(255,220,170,.08)';
+    for(let i = 0; i < 12; i++){ cx.rotate(Math.PI / 6); cx.beginPath(); cx.moveTo(-5, 28); cx.lineTo(5, 28); cx.lineTo(0, 70); cx.closePath(); cx.fill(); }
     cx.restore();
-    const sg = cx.createRadialGradient(bx - 8, by - 8, 4, bx, by, 28); sg.addColorStop(0, '#fffdf2'); sg.addColorStop(1, lv.bodyCol);
-    cx.fillStyle = sg; cx.beginPath(); cx.arc(bx, by, 27, 0, Math.PI * 2); cx.fill();
+    cx.globalAlpha = .8; cx.fillStyle = lv.bodyCol; cx.beginPath(); cx.arc(bx, by, 18, 0, Math.PI * 2); cx.fill(); cx.globalAlpha = 1;
   }else{
-    cx.fillStyle = lv.bodyCol;
-    cx.save(); cx.beginPath(); cx.arc(bx, by, 24, 0, Math.PI * 2); cx.clip(); cx.beginPath(); cx.rect(bx - 30, by - 30, 60, 60); cx.arc(bx + 10, by - 7, 20, 0, Math.PI * 2); cx.fill('evenodd'); cx.restore();
+    cx.fillStyle = lv.bodyCol; cx.globalAlpha = .85;
+    cx.save(); cx.beginPath(); cx.arc(bx, by, 15, 0, Math.PI * 2); cx.clip(); cx.beginPath(); cx.rect(bx - 20, by - 20, 40, 40); cx.arc(bx + 7, by - 4, 13, 0, Math.PI * 2); cx.fill('evenodd'); cx.restore();
+    cx.globalAlpha = 1;
   }
-  // Wolken
+  // Wolken (zart, damit sie nicht mit dem Eis verwechselt werden)
   if(lv.clouds){
     cx.fillStyle = lv.clouds;
     for(const c of ridges.clouds){
@@ -919,14 +928,29 @@ function drawSky(){
       cx.beginPath(); cx.ellipse(x, y, 34 * c.s, 11 * c.s, 0, 0, Math.PI * 2); cx.ellipse(x + 18 * c.s, y - 7 * c.s, 20 * c.s, 12 * c.s, 0, 0, Math.PI * 2); cx.ellipse(x - 16 * c.s, y - 3 * c.s, 16 * c.s, 9 * c.s, 0, 0, Math.PI * 2); cx.fill();
     }
   }
-  // drei Bergketten mit Schneegipfeln (bewegen sich langsamer als die Welt)
-  drawRange(ridges.far, h * .46 + climb * .07, lv.far, 'rgba(255,255,255,.72)', h);
-  drawRange(ridges.mid, h * .63 + climb * .15, lv.mid, 'rgba(255,255,255,.86)', h);
-  drawRange(ridges.near, h * .82 + climb * .27, lv.near, 'rgba(250,253,255,.95)', h);
+  // Polarlicht am Himmel ueber den Bergen (hinter den Ketten)
+  if(lv.aurora){
+    cx.save(); cx.globalCompositeOperation = 'lighter';
+    const tt = REDUCED ? 0 : time, a0 = HUD_H + 10, a1 = Math.min(h * .62, a0 + 190);
+    for(let b = 0; b < 3; b++){
+      const ag = cx.createLinearGradient(0, a0, 0, a1);
+      ag.addColorStop(0, 'rgba(80,255,190,0)'); ag.addColorStop(.5, b === 1 ? 'rgba(150,90,255,.22)' : 'rgba(40,215,150,.1)'); ag.addColorStop(1, 'rgba(80,255,190,0)');
+      cx.fillStyle = ag; cx.beginPath(); cx.moveTo(0, a1);
+      for(let x = 0; x <= W; x += 16) cx.lineTo(x, a0 + 30 + b * 26 + Math.sin(x * .02 + tt * .5 + b * 2) * 22 + Math.sin(x * .05 - tt * .3) * 8);
+      cx.lineTo(W, a1); cx.closePath(); cx.fill();
+    }
+    cx.restore();
+  }
+  // zwei ruhige Bergketten im unteren Bereich: 1:1-Pixelkopie aus dem Zwischenspeicher, nur verschoben
+  const blit = (img, y) => { y = Math.round(y * k); const sh = Math.min(img.height, dh - y); if(sh > 0) cx.drawImage(img, 0, 0, img.width, sh, 0, y, img.width, sh); };
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0);
+  blit(rc.far.c, h * .70 + climb * .06 - rc.far.top);
+  blit(rc.near.c, h * .88 + climb * .12 - rc.near.top);
+  cx.restore();
 }
 
 function drawTiles(){
-  const r0 = Math.max(0, Math.floor(camY / TH) - 1), r1 = Math.min(ROWS - 1, Math.ceil((camY + viewH) / TH) + 1);
+  const r0 = Math.max(0, Math.floor(camY / TH) - 1), r1 = Math.min(ROWS - 1, Math.ceil((camY + playH()) / TH) + 1);
   const g0 = rowOf(0);
   for(let r = r0; r <= r1; r++) for(let c = 0; c < COLS; c++){
     const t = G[r][c]; if(!t) continue;
@@ -1107,8 +1131,8 @@ function drawCrab(e, d){
 }
 function drawEnemy(e){
   const ey = e.y + e.dy;
-  if(e.dead && (e.pop || ey > camY + viewH + 40)) return;
-  if(ey + e.h < camY - 30 || ey > camY + viewH + 30) return;
+  if(e.dead && (e.pop || ey > camY + playH() + 40)) return;
+  if(ey + e.h < camY - 30 || ey > camY + playH() + 30) return;
   cx.save(); cx.translate(e.x + e.w / 2, ey + e.h / 2);
   if(!e.dead && e.type !== 'ghost'){ cx.fillStyle = 'rgba(5,7,15,.22)'; cx.beginPath(); cx.ellipse(0, e.h / 2 + .5, e.w * .45, 2.8, 0, 0, Math.PI * 2); cx.fill(); }
   if(e.dead) cx.scale(1, -1);
@@ -1120,7 +1144,7 @@ function drawEnemy(e){
 
 function gemPath(s){ cx.beginPath(); cx.moveTo(0, -8 * s); cx.lineTo(7 * s, -2 * s); cx.lineTo(0, 8 * s); cx.lineTo(-7 * s, -2 * s); cx.closePath(); }
 function drawGem(g){
-  if(g.got || g.y < camY - 30 || g.y > camY + viewH + 30) return;
+  if(g.got || g.y < camY - 30 || g.y > camY + playH() + 30) return;
   const y = g.y + (REDUCED ? 0 : Math.sin(g.t * 3) * 3), s = 1.25 * (1 + (REDUCED ? 0 : Math.sin(g.t * 5) * .06));
   cx.save(); cx.translate(g.x, y);
   const gl = cx.createRadialGradient(0, 0, 2, 0, 0, 24); gl.addColorStop(0, 'rgba(255,130,200,.65)'); gl.addColorStop(1, 'rgba(255,130,200,0)');
@@ -1203,42 +1227,42 @@ function heart(x, y, s, full){
   cx.restore();
 }
 function drawHud(){
-  const y = 8, h = 34, ty = y + h / 2 + 1;
-  const shade = cx.createLinearGradient(0, 0, 0, 58); shade.addColorStop(0, 'rgba(5,7,15,.5)'); shade.addColorStop(1, 'rgba(5,7,15,0)');
-  cx.fillStyle = shade; cx.fillRect(0, 0, W, 58);
+  // eigene Leiste oben (die Spielwelt beginnt erst darunter)
+  const y = 5, h = 28, ty = y + h / 2 + 1;
+  cx.fillStyle = 'rgba(8,10,28,.62)'; cx.fillRect(0, 0, W, HUD_H);
   cx.textBaseline = 'middle';
   // Leben
-  pill(8, y, 90, h);
-  for(let i = 0; i < 3; i++){ const hit = flashT > 0 && i === lives ? 1 + flashT * 2 : 1; heart(27 + i * 26, ty, 1.7 * hit, i < lives); }
+  pill(6, y, 80, h);
+  for(let i = 0; i < 3; i++){ const hit = flashT > 0 && i === lives ? 1 + flashT * 2 : 1; heart(23 + i * 23, ty, 1.5 * hit, i < lives); }
   // Punkte
-  cx.font = "400 20px 'Russo One',Nunito,sans-serif";
-  const sc = String(score), wS = Math.max(36, cx.measureText(sc).width) + 28;
-  pill(W - 8 - wS, y, wS, h);
-  cx.textAlign = 'right'; cx.fillStyle = '#FFC94A'; cx.fillText(sc, W - 22, ty);
+  cx.font = "400 18px 'Russo One',Nunito,sans-serif";
+  const sc = String(score), wS = Math.max(30, cx.measureText(sc).width) + 24;
+  pill(W - 6 - wS, y, wS, h);
+  cx.textAlign = 'right'; cx.fillStyle = '#FFC94A'; cx.fillText(sc, W - 18, ty);
   // Kristalle und Zeit
-  cx.font = "400 17px 'Russo One',Nunito,sans-serif";
+  cx.font = "400 16px 'Russo One',Nunito,sans-serif";
   const gm = `${stats.gems}/${stats.gemsTotal}`, tm = fmtTime(stats.time);
-  const wG = cx.measureText(gm).width, wT = cx.measureText(tm).width, cw = 12 + 14 + 6 + wG + 12 + wT + 12;
-  const left = 104, right = W - 14 - wS, cx0 = Math.round(Math.max(left, (left + right - cw) / 2));
+  const wG = cx.measureText(gm).width, wT = cx.measureText(tm).width, cw = 10 + 14 + 5 + wG + 10 + wT + 11;
+  const left = 92, right = W - 12 - wS, cx0 = Math.round(Math.max(left, (left + right - cw) / 2));
   pill(cx0, y, cw, h);
-  cx.save(); cx.translate(cx0 + 19, y + h / 2); cx.fillStyle = '#ff5fa2'; gemPath(.85); cx.fill(); cx.fillStyle = '#ffd0e6'; cx.beginPath(); cx.moveTo(-6, -1.7); cx.lineTo(0, -6.8); cx.lineTo(-1, -1.7); cx.fill(); cx.restore();
-  cx.textAlign = 'left'; cx.fillStyle = stats.allGems ? '#ff8fc0' : '#F4F1EA'; cx.fillText(gm, cx0 + 32, ty);
-  cx.fillStyle = stats.time > L.par ? 'rgba(244,241,234,.6)' : '#FFC94A'; cx.fillText(tm, cx0 + 44 + wG, ty);
+  cx.save(); cx.translate(cx0 + 17, y + h / 2); cx.fillStyle = '#ff5fa2'; gemPath(.8); cx.fill(); cx.fillStyle = '#ffd0e6'; cx.beginPath(); cx.moveTo(-5.6, -1.6); cx.lineTo(0, -6.4); cx.lineTo(-1, -1.6); cx.fill(); cx.restore();
+  cx.textAlign = 'left'; cx.fillStyle = stats.allGems ? '#ff8fc0' : '#F4F1EA'; cx.fillText(gm, cx0 + 29, ty);
+  cx.fillStyle = stats.time > L.par ? 'rgba(244,241,234,.6)' : '#FFC94A'; cx.fillText(tm, cx0 + 39 + wG, ty);
   drawClimbBar();
   cx.textBaseline = 'alphabetic';
 }
-// Kletterleiste am rechten Rand: wie hoch ist der Ninja schon?
+// Kletterleiste als duenne Linie unten in der Anzeigeleiste: wie hoch ist der Ninja schon? (verdeckt kein Spielfeld)
 function drawClimbBar(){
-  const x = W - 12, y0 = 66, y1 = viewH - 20, hh = y1 - y0, fr = clamp(p.floor / N, 0, 1), gy = y1 - hh * fr;
-  cx.fillStyle = 'rgba(11,15,34,.62)'; rr(x - 4.5, y0 - 4, 9, hh + 8, 4.5); cx.fill();
-  const g = cx.createLinearGradient(0, y1, 0, y0); g.addColorStop(0, '#FF8A1F'); g.addColorStop(1, '#FFC94A');
-  if(y1 - gy > 1){ cx.fillStyle = g; rr(x - 2.5, gy, 5, y1 - gy, 2.5); cx.fill(); }
-  cx.fillStyle = 'rgba(255,255,255,.35)'; for(let k = 1; k < N; k++) cx.fillRect(x - 1, y1 - hh * k / N, 2, 1);
-  cx.fillStyle = '#FFC94A'; cx.beginPath(); cx.arc(x, y0 - 4, 4, 0, Math.PI * 2); cx.fill();   // Gipfel
-  cx.fillStyle = '#3a5cc0'; cx.strokeStyle = '#FFC94A'; cx.lineWidth = 1.8; cx.beginPath(); cx.arc(x, gy, 6.5, 0, Math.PI * 2); cx.fill(); cx.stroke();
-  cx.fillStyle = '#E5383B'; cx.fillRect(x - 5, gy - 3, 10, 2.6);
-  cx.font = "400 13px 'Russo One',Nunito,sans-serif"; cx.textAlign = 'right'; cx.lineWidth = 3.5; cx.lineJoin = 'round'; cx.strokeStyle = 'rgba(5,7,15,.85)';
-  const t = `${p.floor}/${N}`; cx.strokeText(t, x - 10, gy + 1); cx.fillStyle = '#8fe3ff'; cx.fillText(t, x - 10, gy + 1);
+  const x0 = 12, x1 = W - 22, y = HUD_H - 6, ww = x1 - x0, fr = clamp(p.floor / N, 0, 1), gx = x0 + ww * fr;
+  cx.fillStyle = 'rgba(255,255,255,.16)'; rr(x0, y - 2, ww, 4, 2); cx.fill();
+  if(gx - x0 > 1){ const g = cx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#FF8A1F'); g.addColorStop(1, '#FFC94A'); cx.fillStyle = g; rr(x0, y - 2, gx - x0, 4, 2); cx.fill(); }
+  cx.fillStyle = 'rgba(11,15,34,.8)'; for(let k = 1; k < N; k++) cx.fillRect(x0 + ww * k / N - .5, y - 2, 1, 4);
+  // Gipfelfahne am Ende
+  cx.fillStyle = '#F4F1EA'; cx.fillRect(x1 + 6, y - 7, 1.4, 9);
+  cx.fillStyle = '#FFC94A'; cx.beginPath(); cx.moveTo(x1 + 7.4, y - 7); cx.lineTo(x1 + 14, y - 4.6); cx.lineTo(x1 + 7.4, y - 2.2); cx.closePath(); cx.fill();
+  // Ninja-Marke
+  cx.fillStyle = '#3a5cc0'; cx.strokeStyle = '#FFC94A'; cx.lineWidth = 1.4; cx.beginPath(); cx.arc(gx, y, 4.6, 0, Math.PI * 2); cx.fill(); cx.stroke();
+  cx.fillStyle = '#E5383B'; cx.fillRect(gx - 3.6, y - 2, 7.2, 1.8);
 }
 
 function drawBanners(){
@@ -1259,7 +1283,9 @@ function draw(){
   cx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
   drawSky();
   const sh = shakeT > 0 ? shakeMag * (shakeT / shakeDur) : 0;
-  cx.save(); cx.translate(sh ? rnd(-sh, sh) : 0, -Math.round(camY) + (sh ? rnd(-sh, sh) * .6 : 0));
+  cx.save();
+  if(state !== 'menu'){ cx.beginPath(); cx.rect(-20, HUD_H, W + 40, viewH); cx.clip(); }   // Spielwelt nur unter der Anzeigeleiste
+  cx.translate(sh ? rnd(-sh, sh) : 0, HUD_H - Math.round(camY) + (sh ? rnd(-sh, sh) * .6 : 0));
   drawTiles();
   gems.forEach(drawGem); drawScroll(); icicles.forEach(drawIcicle); enemies.forEach(drawEnemy);
   drawNinja(); drawParticles(); drawPops();
@@ -1458,6 +1484,7 @@ function finishRun(){
    Groesse & Schleife
    ===================================================================== */
 let viewH = 576, scale = 1, dpr = 1;
+const playH = () => viewH - HUD_H;   // sichtbare Hoehe der Spielwelt unter der Anzeigeleiste
 function resize(){
   document.body.classList.toggle('landscape', innerWidth > innerHeight);
   const wr = $('wrap');
@@ -1474,7 +1501,7 @@ function resize(){
   dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.style.width = Math.round(W * scale) + 'px'; cv.style.height = Math.round(viewH * scale) + 'px';
   cv.width = Math.round(W * scale * dpr); cv.height = Math.round(viewH * scale * dpr);
-  if(G){ camMax = Math.max(0, ROWS * TH - viewH); camY = clamp(camY, 0, camMax); }
+  if(G){ camMax = Math.max(0, ROWS * TH - playH()); rangeCache = null; camY = clamp(camY, 0, camMax); }
 }
 addEventListener('resize', resize);
 addEventListener('orientationchange', () => setTimeout(resize, 120));
@@ -1503,6 +1530,8 @@ showMenu();
 requestAnimationFrame(loop);
 // Schriften nachladen und dann neu messen (Kopfzeile kann sich aendern)
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+// Offline auch bei Direktaufruf (ohne automatisches Neuladen)
+if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache:'none' }).catch(() => {}));
 </script>
 </body>
 </html>

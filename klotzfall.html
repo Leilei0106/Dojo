@@ -964,6 +964,7 @@ window.Klotzfall = {get state(){ return S; }, start:startGame, pause, resume, ho
 showDemo(); paintLevels(); ui(); fit();
 requestAnimationFrame(frame);
 })();
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 </script>
 </body>
 </html>

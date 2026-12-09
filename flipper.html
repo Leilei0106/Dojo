@@ -211,6 +211,7 @@ main{flex:1;min-height:0;width:100%;max-width:1100px;margin:0 auto;padding:2px 8
     <li><b>Goldknopf</b> halten und loslassen</li>
     <li>Beide Daumen gleichzeitig geht!</li></ul></div>
    <div class="wide"><h4>Tipps</h4><ul>
+    <li>⭐ Die 3 <b>Sternkugeln</b> oben treffen = Punkte</li>
     <li>🏮 Alle 6 Laternen → Höhle offen → <b>Mehrkugel</b></li>
     <li>🌙 Alle 3 Mondbahnen → <b>Bonus ×2, ×3 …</b></li>
     <li>🐉 Drachenrampe schnell hintereinander = <b>Combo</b></li></ul></div>
@@ -236,7 +237,7 @@ main{flex:1;min-height:0;width:100%;max-width:1100px;margin:0 auto;padding:2px 8
   <dl class="endstats">
    <div class="big"><dt>Punkte</dt><dd id="eS">0</dd></div>
    <div><dt>Rekord</dt><dd id="eB">0</dd></div>
-   <div><dt>Pilze</dt><dd id="eBu">0</dd></div>
+   <div><dt>Sternkugeln</dt><dd id="eBu">0</dd></div>
    <div><dt>Rampen</dt><dd id="eRa">0</dd></div>
    <div><dt>Laternen</dt><dd id="eLa">0</dd></div>
    <div><dt>Mehrkugel</dt><dd id="eMb">0</dd></div>
@@ -320,7 +321,7 @@ const targets = [];
 [300, 340, 380].forEach((y, i) => { const s = S(17, y-11, 17, y+11, {rad:3, type:'target', e:.35, draw:'none'}); s.ti = i; s.cd = 0; targets.push({s, x:17, y, side:1, lit:false, hit:0, ch:LETTERS[i]}); });
 [385, 425, 465].forEach((y, i) => { const s = S(355, y-11, 355, y+11, {rad:3, type:'target', e:.35, draw:'none'}); s.ti = i+3; s.cd = 0; targets.push({s, x:355, y, side:-1, lit:false, hit:0, ch:LETTERS[i+3]}); });
 
-// Pilz-Bumper
+// Sternkugel-Bumper
 const BUMPCOL = [['#FF6A5C','#E5383B','#7d1518'], ['#FFD86B','#FF8A1F','#8a3d00'], ['#8FE3FF','#3A8FD6','#123a6b']];
 const bumpers = [[146,190],[230,190],[188,258]].map(([x, y], i) => ({x, y, r:22, hit:0, cd:0, i}));
 
@@ -384,7 +385,7 @@ let violations = [], stuckPos = [];
 let hudDirty = true;
 
 const MIS = [
-  ['bumper', 12, 'Triff {n}× die Pilze'],
+  ['bumper', 12, 'Triff {n}× die Sternkugeln'],
   ['lantern', 4, 'Zünde {n} Laternen an'],
   ['ramp', 2, 'Fahre {n}× die Drachenrampe'],
   ['lanes', 1, 'Leuchte alle 3 Mondbahnen'],
@@ -764,7 +765,8 @@ function startGame(){
 }
 function gameOver(){
   state = 'over'; charging = false; ptrs.clear(); keyL = keyR = false;
-  const isBest = score > best;
+  const prevBest = best, isBest = score > best;
+  const showRecord = isBest && prevBest > 0;  // "Drachenmeister!" erst, wenn ein früherer Rekord geschlagen wurde
   if (isBest){ best = score; store.set('flipper-best', String(best)); }
   if (!fast){
     FX.prog.record('flipper', {score});
@@ -772,7 +774,7 @@ function gameOver(){
     $('eS').textContent = fmt(score); $('eB').textContent = fmt(best);
     $('eBu').textContent = fmt(stats.bumpers); $('eRa').textContent = stats.ramps; $('eLa').textContent = stats.lanterns;
     $('eMb').textContent = stats.multis; $('eMi').textContent = misDone; $('eMx').textContent = '×' + stats.maxMult; $('eCo').textContent = stats.maxCombo > 1 ? '×' + stats.maxCombo : '–';
-    $('newBest').hidden = !isBest; $('ovT').textContent = isBest ? 'Drachenmeister!' : 'Spiel vorbei!';
+    $('newBest').hidden = !showRecord; $('ovT').textContent = showRecord ? 'Drachenmeister!' : 'Spiel vorbei!';
     $('ovOver').hidden = false; $('bP').disabled = true;
     setTimeout(() => $('bAgain').focus({preventScroll:true}), 50);
   }
@@ -861,17 +863,36 @@ function rng(seed){ return () => { seed = (seed*16807) % 2147483647; return (see
 function layout(){
   const r = stage.getBoundingClientRect();
   const aw = Math.max(60, r.width - 14), ah = Math.max(100, r.height - 14);
-  scale = Math.min(aw/W, ah/H);
+  // Abschussknopf darf nie den Tisch verdecken: neben den Tisch oder darunter.
+  // Größe aus dem CSS (auch wenn der Knopf gerade versteckt ist), mindestens 56px.
+  const cs = getComputedStyle(bLaunch);
+  const bw = Math.max(56, parseFloat(cs.width) || bLaunch.offsetWidth || 86), bh = Math.max(56, parseFloat(cs.height) || bLaunch.offsetHeight || 86);
+  const GAP = 16;  // Platz für Tischrahmen, Lade-Ring und Puls-Animation
+  const sFull = Math.min(aw/W, ah/H);
+  const sSide = Math.min(Math.max(1, aw - bw - GAP)/W, ah/H);              // Tisch etwas nach links, Knopf rechts daneben
+  const sBelow = Math.min(aw/W, Math.max(1, ah - bh - GAP)/H);              // Tisch niedriger, Knopf darunter
+  let mode, shift = 0;
+  if ((r.width - sFull*W)/2 >= bw + GAP + 6){ mode = 'side'; scale = sFull; }
+  else if (sSide >= sBelow){ mode = 'side'; scale = sSide; shift = 1; }
+  else { mode = 'below'; scale = sBelow; }
   const cw = Math.floor(W*scale), ch = Math.floor(H*scale);
   tableEl.style.width = cw + 'px'; tableEl.style.height = ch + 'px';
+  tableEl.style.marginBottom = mode === 'below' ? (bh + GAP) + 'px' : '0px';
+  tableEl.style.marginRight = shift ? (bw + GAP) + 'px' : '0px';
   dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(cw*dpr); cv.height = Math.round(ch*dpr); K = cv.width/W;
   buildBG(); buildRamp(); buildSprites();
-  // Abschussknopf: neben dem Tisch, wenn Platz ist, sonst unten rechts auf dem Tisch
-  const bw = bLaunch.offsetWidth || 86, bh = bLaunch.offsetHeight || 86;
-  const sideRoom = (r.width - cw)/2;
-  if (sideRoom >= bw + 20){ bLaunch.style.left = Math.round((r.width + cw)/2 + Math.min(40, sideRoom - bw)/2 + 4) + 'px'; bLaunch.style.top = Math.round((r.height + ch)/2 - bh - 4) + 'px'; }
-  else { bLaunch.style.left = Math.round(Math.min(r.width - bw - 2, (r.width + cw)/2 - bw*.55)) + 'px'; bLaunch.style.top = Math.round((r.height + ch)/2 - bh - 4) + 'px'; }
+  if (mode === 'side'){
+    const tRight = (r.width + cw - (shift ? bw + GAP : 0))/2;   // rechte Tischkante
+    const room = shift ? 0 : (r.width - cw)/2 - bw - GAP - 6;
+    bLaunch.style.left = Math.round(tRight + GAP + Math.max(0, Math.min(40, room))/2) + 'px';
+    bLaunch.style.top = Math.round((r.height + ch)/2 - bh) + 'px';
+  } else {
+    // unter dem Tisch, rechts unter der Startbahn
+    const top0 = (r.height - ch - bh - GAP)/2;
+    bLaunch.style.left = Math.round(Math.min(r.width - bw - 4, (r.width + cw)/2 - bw)) + 'px';
+    bLaunch.style.top = Math.round(top0 + ch + GAP) + 'px';
+  }
 }
 
 function fieldPath(g){
@@ -916,7 +937,7 @@ function buildBG(){
   rg = g.createRadialGradient(310, 520, 0, 310, 520, 170); rg.addColorStop(0, 'rgba(255,90,140,.15)'); rg.addColorStop(1, 'rgba(255,90,140,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
   // Sterne
   for (let i = 0; i < 70; i++){ const x = 14 + rnd()*372, y = 14 + rnd()*420, r = .5 + rnd()*1.3; g.fillStyle = 'rgba(255,255,255,' + (.25 + rnd()*.6) + ')'; circ(g, x, y, r); g.fill(); }
-  // Mond hinter den Pilzen
+  // Mond hinter den Sternkugeln
   g.save(); g.shadowColor = 'rgba(255,201,74,.8)'; g.shadowBlur = 40*K/K;
   const mg = g.createRadialGradient(170, 195, 6, 188, 215, 74); mg.addColorStop(0, '#FFF8DC'); mg.addColorStop(.55, '#FFDE85'); mg.addColorStop(1, '#F2A43A');
   g.fillStyle = mg; circ(g, 188, 215, 72); g.fill(); g.restore();
@@ -1101,7 +1122,7 @@ function buildSprites(){
   g.fillStyle = gr; circ(g, R + 1, R + 1, R); g.fill();
   g.fillStyle = 'rgba(255,201,74,.35)'; g.beginPath(); g.ellipse(R + 1, R + 5, R*.6, R*.25, 0, 0, Math.PI*2); g.fill();
   g.fillStyle = 'rgba(255,255,255,.95)'; circ(g, R*.65, R*.55, 2.2); g.fill();
-  // Pilz-Bumper: Kappe, Ring, Stern (normal und leuchtend)
+  // Sternkugel-Bumper: Kappe, Ring, Stern (normal und leuchtend)
   bumpSpr = BUMPCOL.map(c => [false, true].map(lit => {
     const r = 22, size = Math.ceil((r*2 + 12)*K), cnv = mkC(size, size), q = cnv.getContext('2d'); q.setTransform(K, 0, 0, K, 0, 0);
     const o = r + 6;
@@ -1194,7 +1215,7 @@ function render(now, rdt){
   // Schleudern-Blitz
   slings.forEach(s => { if (s.hit > 0){ g.strokeStyle = 'rgba(255,255,255,' + s.hit + ')'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(s.ax, s.ay); g.lineTo(s.bx, s.by); g.stroke(); glow(g, (s.ax + s.bx)/2, (s.ay + s.by)/2, 40, '#FFC94A', s.hit*.8); s.hit = Math.max(0, s.hit - rdt*5); }
     else { g.strokeStyle = '#E5383B'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(s.ax, s.ay); g.lineTo(s.bx, s.by); g.stroke(); } });
-  // Pilze
+  // Sternkugeln
   bumpers.forEach(c => {
     const s = 1 + c.hit*.16 + (RM ? 0 : Math.sin(time*3 + c.i*2)*.015), o = (c.r + 6)*s;
     glow(g, c.x, c.y, 50 + c.hit*30, BUMPCOL[c.i][0], .35 + c.hit*.65);
@@ -1393,6 +1414,8 @@ layout();
 updateHud(true);
 requestAnimationFrame(t => { last = t; frame(t); });
 })();
+/* PWA: Service Worker registrieren – Flipper funktioniert auch bei Direktaufruf offline */
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).catch(() => {}));
 </script>
 </body>
 </html>

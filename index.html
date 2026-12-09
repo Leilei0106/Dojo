@@ -345,6 +345,17 @@ body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;backgrou
 .eqeq,.cp-q{font-family:'Russo One',sans-serif;}
 .eqeq{color:var(--muted);}
 .cp-eq{font-family:'Russo One',sans-serif;letter-spacing:6px;}
+/* Zahlen: Russo One statt Bangers – 1 und 7 eindeutig unterscheidbar */
+.rscore,.rstat b,.mem-stat b,.mcb,.mchoices.grid2.tnum .mcb,.equation,.bnum,.seq-item,.cp-q,.cp-eq{font-family:'Russo One',sans-serif;font-variant-numeric:tabular-nums lining-nums;font-weight:400;}
+.rscore{font-size:3rem;letter-spacing:1px;}
+.rstat b{font-size:1.4rem;letter-spacing:0;}
+.mem-stat b{font-size:1.1rem;letter-spacing:0;}
+.mcb{letter-spacing:0;}
+.mchoices.grid2.tnum .mcb{font-size:1.5rem;letter-spacing:.02em;}
+.equation{font-size:2.4rem;letter-spacing:2px;}
+.seq-item{font-size:1.5rem;letter-spacing:0;}
+.cp-eq{font-size:1.7rem;letter-spacing:3px;}
+@media(min-width:768px){.mcb{font-size:1.75rem;}.mchoices.grid2 .mcb{font-size:1.2rem;}.mchoices.grid2.tnum .mcb{font-size:1.6rem;}.seq-item{font-size:1.75rem;}}
 @media(max-width:480px){.sh-choice,.odd-card{height:clamp(92px,25vw,124px);font-size:2.8rem;}.shadow-stage{width:124px;height:124px;margin-bottom:10px;}.shadow-target{font-size:3.8rem;}}
 
 /* ═══ Gemeinsame Bausteine: Fortschritt, Antworten, Feedback ═══ */
@@ -615,103 +626,103 @@ const WL={A:['E','O','I','U'],B:['D','P','R','N'],C:['G','K','S','Z'],D:['B','T'
 
 /* WISSEN: t = Thema, e = Bild, q = Frage, a/b = Antworten, c = richtige Antwort */
 const QQ=[
-{t:'🐾 Tiere',e:'🐘',q:'Welches Tier ist das größte Landtier der Welt?',a:{e:'🐘',x:'Elefant'},b:{e:'🦒',x:'Giraffe'},c:'a'},
-{t:'🐾 Tiere',e:'🐧',q:'Welcher Vogel kann nicht fliegen, aber sehr gut schwimmen?',a:{e:'🐧',x:'Pinguin'},b:{e:'🦅',x:'Adler'},c:'a'},
-{t:'🐾 Tiere',e:'🦁',q:'Welches Tier wird „König der Tiere“ genannt?',a:{e:'🐯',x:'Tiger'},b:{e:'🦁',x:'Löwe'},c:'b'},
+{t:'🐾 Tiere',e:'🏆',q:'Welches Tier ist das größte Landtier der Welt?',a:{e:'🐘',x:'Elefant'},b:{e:'🦒',x:'Giraffe'},c:'a'},
+{t:'🐾 Tiere',e:'🌊',q:'Welcher Vogel kann nicht fliegen, aber sehr gut schwimmen?',a:{e:'🐧',x:'Pinguin'},b:{e:'🦅',x:'Adler'},c:'a'},
+{t:'🐾 Tiere',e:'👑',q:'Welches Tier wird „König der Tiere“ genannt?',a:{e:'🐯',x:'Tiger'},b:{e:'🦁',x:'Löwe'},c:'b'},
 {t:'🐾 Tiere',e:'🕷️',q:'Wie viele Beine hat eine Spinne?',a:{e:'6️⃣',x:'Sechs'},b:{e:'8️⃣',x:'Acht'},c:'b'},
 {t:'🐾 Tiere',e:'🐞',q:'Wie viele Beine hat ein Käfer?',a:{e:'6️⃣',x:'Sechs'},b:{e:'8️⃣',x:'Acht'},c:'a'},
-{t:'🐾 Tiere',e:'🐢',q:'Welches Tier trägt einen harten Panzer auf dem Rücken?',a:{e:'🐢',x:'Schildkröte'},b:{e:'🐸',x:'Frosch'},c:'a'},
+{t:'🐾 Tiere',e:'🛡️',q:'Welches Tier trägt einen harten Panzer auf dem Rücken?',a:{e:'🐢',x:'Schildkröte'},b:{e:'🐸',x:'Frosch'},c:'a'},
 {t:'🐾 Tiere',e:'🐛',q:'Was wird aus einer Raupe?',a:{e:'🦋',x:'Ein Schmetterling'},b:{e:'🐞',x:'Ein Marienkäfer'},c:'a'},
-{t:'🐾 Tiere',e:'🐬',q:'Welches Meerestier atmet Luft und ist sehr schlau?',a:{e:'🐬',x:'Delfin'},b:{e:'🐟',x:'Goldfisch'},c:'a'},
-{t:'🐾 Tiere',e:'🐸',q:'Welches Geräusch macht ein Frosch?',a:{e:'🐸',x:'Er quakt'},b:{e:'🐶',x:'Er bellt'},c:'a'},
-{t:'🐾 Tiere',e:'🦒',q:'Welches Tier hat den längsten Hals?',a:{e:'🦏',x:'Nashorn'},b:{e:'🦒',x:'Giraffe'},c:'b'},
+{t:'🐾 Tiere',e:'🌊',q:'Welches Meerestier atmet Luft und ist sehr schlau?',a:{e:'🐬',x:'Delfin'},b:{e:'🐟',x:'Goldfisch'},c:'a'},
+{t:'🐾 Tiere',e:'🐸',q:'Welches Geräusch macht ein Frosch?',a:{e:'💬',x:'Er quakt'},b:{e:'🐶',x:'Er bellt'},c:'a'},
+{t:'🐾 Tiere',e:'📏',q:'Welches Tier hat den längsten Hals?',a:{e:'🦏',x:'Nashorn'},b:{e:'🦒',x:'Giraffe'},c:'b'},
 {t:'🐾 Tiere',e:'🐼',q:'Was frisst ein Panda am liebsten?',a:{e:'🎋',x:'Bambus'},b:{e:'🍖',x:'Fleisch'},c:'a'},
-{t:'🐾 Tiere',e:'🦓',q:'Welches Tier hat schwarz-weiße Streifen?',a:{e:'🦓',x:'Zebra'},b:{e:'🐄',x:'Kuh'},c:'a'},
-{t:'🐾 Tiere',e:'🦜',q:'Welcher Vogel kann Wörter nachsprechen?',a:{e:'🦜',x:'Papagei'},b:{e:'🦢',x:'Schwan'},c:'a'},
+{t:'🐾 Tiere',e:'🔍',q:'Welches Tier hat schwarz-weiße Streifen?',a:{e:'🦓',x:'Zebra'},b:{e:'🐄',x:'Kuh'},c:'a'},
+{t:'🐾 Tiere',e:'🗣️',q:'Welcher Vogel kann Wörter nachsprechen?',a:{e:'🦜',x:'Papagei'},b:{e:'🦢',x:'Schwan'},c:'a'},
 {t:'🐾 Tiere',e:'🦔',q:'Was hat ein Igel auf dem Rücken?',a:{e:'🪶',x:'Federn'},b:{e:'🌵',x:'Stacheln'},c:'b'},
 {t:'🐾 Tiere',e:'🦊',q:'Welche Farbe hat ein Fuchs?',a:{e:'🔵',x:'Blau'},b:{e:'🟠',x:'Orange-Rot'},c:'b'},
 {t:'🐾 Tiere',e:'🐻',q:'Was macht ein Bär im Winter?',a:{e:'😴',x:'Er schläft viel'},b:{e:'🏊',x:'Er geht schwimmen'},c:'a'},
 {t:'🐾 Tiere',e:'🐌',q:'Was trägt eine Schnecke mit sich herum?',a:{e:'🎒',x:'Einen Rucksack'},b:{e:'🐚',x:'Ihr Haus'},c:'b'},
-{t:'🐾 Tiere',e:'🦘',q:'In welchem Land leben Kängurus?',a:{e:'🦘',x:'Australien'},b:{e:'🌴',x:'Brasilien'},c:'a'},
+{t:'🐾 Tiere',e:'🦘',q:'In welchem Land leben Kängurus?',a:{e:'🏝️',x:'Australien'},b:{e:'🌴',x:'Brasilien'},c:'a'},
 {t:'🐾 Tiere',e:'🐊',q:'Was ist ein Krokodil?',a:{e:'🦎',x:'Ein Reptil'},b:{e:'🐟',x:'Ein Fisch'},c:'a'},
 {t:'🐾 Tiere',e:'🐙',q:'Wie viele Arme hat ein Oktopus?',a:{e:'6️⃣',x:'Sechs'},b:{e:'8️⃣',x:'Acht'},c:'b'},
 {t:'🐾 Tiere',e:'🐋',q:'Ist ein Wal ein Fisch?',a:{e:'❌',x:'Nein, ein Säugetier'},b:{e:'✅',x:'Ja, ein Fisch'},c:'a'},
-{t:'🐾 Tiere',e:'🦆',q:'Was sagt eine Ente?',a:{e:'🐶',x:'Wuff'},b:{e:'🦆',x:'Quak'},c:'b'},
+{t:'🐾 Tiere',e:'🦆',q:'Was sagt eine Ente?',a:{e:'🐶',x:'Wuff'},b:{e:'💬',x:'Quak'},c:'b'},
 {t:'🐾 Tiere',e:'🐄',q:'Was frisst eine Kuh?',a:{e:'🌿',x:'Gras'},b:{e:'🍖',x:'Wurst'},c:'a'},
-{t:'🐾 Tiere',e:'🐱',q:'Was sagt eine Katze?',a:{e:'🐱',x:'Miau'},b:{e:'🐶',x:'Wuff'},c:'a'},
-{t:'🐾 Tiere',e:'🦌',q:'Welches Tier hat ein Geweih?',a:{e:'🦌',x:'Hirsch'},b:{e:'🐎',x:'Pferd'},c:'a'},
-{t:'🌍 Natur',e:'☀️',q:'Was gibt uns Wärme und Licht?',a:{e:'🌙',x:'Der Mond'},b:{e:'☀️',x:'Die Sonne'},c:'b'},
-{t:'🌍 Natur',e:'🌈',q:'Was sieht man oft, wenn nach dem Regen die Sonne scheint?',a:{e:'🌈',x:'Einen Regenbogen'},b:{e:'⚡',x:'Einen Blitz'},c:'a'},
+{t:'🐾 Tiere',e:'🐱',q:'Was sagt eine Katze?',a:{e:'💬',x:'Miau'},b:{e:'🐶',x:'Wuff'},c:'a'},
+{t:'🐾 Tiere',e:'🌲',q:'Welches Tier hat ein Geweih?',a:{e:'🦌',x:'Hirsch'},b:{e:'🐎',x:'Pferd'},c:'a'},
+{t:'🌍 Natur',e:'💡',q:'Was gibt uns Wärme und Licht?',a:{e:'🌙',x:'Der Mond'},b:{e:'☀️',x:'Die Sonne'},c:'b'},
+{t:'🌍 Natur',e:'🌦️',q:'Was sieht man oft, wenn nach dem Regen die Sonne scheint?',a:{e:'🌈',x:'Einen Regenbogen'},b:{e:'⚡',x:'Einen Blitz'},c:'a'},
 {t:'🌍 Natur',e:'🌳',q:'Was braucht eine Pflanze zum Wachsen?',a:{e:'☀️',x:'Sonne und Wasser'},b:{e:'🧊',x:'Eis und Schnee'},c:'a'},
-{t:'🌍 Natur',e:'❄️',q:'Wann fällt meistens Schnee?',a:{e:'☀️',x:'Im Sommer'},b:{e:'❄️',x:'Im Winter'},c:'b'},
-{t:'🌍 Natur',e:'🌊',q:'Wo gibt es ganz viel Salzwasser?',a:{e:'🌊',x:'Im Meer'},b:{e:'🏔️',x:'Auf dem Berg'},c:'a'},
-{t:'🌍 Natur',e:'🌍',q:'Wie heißt unser Planet?',a:{e:'🌍',x:'Erde'},b:{e:'🔴',x:'Mars'},c:'a'},
-{t:'🌍 Natur',e:'🌙',q:'Was sehen wir oft nachts am Himmel?',a:{e:'☀️',x:'Die Sonne'},b:{e:'🌙',x:'Den Mond'},c:'b'},
-{t:'🌍 Natur',e:'⭐',q:'Was funkelt nachts am Himmel?',a:{e:'⭐',x:'Sterne'},b:{e:'🌈',x:'Regenbögen'},c:'a'},
+{t:'🌍 Natur',e:'📅',q:'Wann fällt meistens Schnee?',a:{e:'☀️',x:'Im Sommer'},b:{e:'❄️',x:'Im Winter'},c:'b'},
+{t:'🌍 Natur',e:'🧂',q:'Wo gibt es ganz viel Salzwasser?',a:{e:'🌊',x:'Im Meer'},b:{e:'🏔️',x:'Auf dem Berg'},c:'a'},
+{t:'🌍 Natur',e:'🪐',q:'Wie heißt unser Planet?',a:{e:'🌍',x:'Erde'},b:{e:'🔴',x:'Mars'},c:'a'},
+{t:'🌍 Natur',e:'🦉',q:'Was sehen wir oft nachts am Himmel?',a:{e:'☀️',x:'Die Sonne'},b:{e:'🌙',x:'Den Mond'},c:'b'},
+{t:'🌍 Natur',e:'🔭',q:'Was funkelt nachts am Himmel?',a:{e:'⭐',x:'Sterne'},b:{e:'🌈',x:'Regenbögen'},c:'a'},
 {t:'🌍 Natur',e:'🌋',q:'Was kommt aus einem Vulkan?',a:{e:'💧',x:'Wasser'},b:{e:'🔥',x:'Heiße Lava'},c:'b'},
-{t:'🌍 Natur',e:'🌱',q:'Was wächst aus einem Samenkorn?',a:{e:'🌱',x:'Eine Pflanze'},b:{e:'🍰',x:'Ein Kuchen'},c:'a'},
-{t:'🌍 Natur',e:'🍂',q:'Wann fallen die Blätter von den Bäumen?',a:{e:'🍂',x:'Im Herbst'},b:{e:'🌸',x:'Im Frühling'},c:'a'},
-{t:'🌍 Natur',e:'🌸',q:'Wann fangen viele Blumen an zu blühen?',a:{e:'❄️',x:'Im Winter'},b:{e:'🌸',x:'Im Frühling'},c:'b'},
-{t:'🌍 Natur',e:'🌧️',q:'Was macht der Regen?',a:{e:'🌧️',x:'Er macht nass'},b:{e:'🔥',x:'Er macht heiß'},c:'a'},
-{t:'🌍 Natur',e:'🏜️',q:'Wie nennt man eine trockene Landschaft aus Sand?',a:{e:'🏜️',x:'Wüste'},b:{e:'🌊',x:'Ozean'},c:'a'},
+{t:'🌍 Natur',e:'👩‍🌾',q:'Was wächst aus einem Samenkorn?',a:{e:'🌱',x:'Eine Pflanze'},b:{e:'🍰',x:'Ein Kuchen'},c:'a'},
+{t:'🌍 Natur',e:'🌳',q:'Wann fallen die Blätter von den Bäumen?',a:{e:'🍂',x:'Im Herbst'},b:{e:'🌸',x:'Im Frühling'},c:'a'},
+{t:'🌍 Natur',e:'🐝',q:'Wann fangen viele Blumen an zu blühen?',a:{e:'❄️',x:'Im Winter'},b:{e:'🌸',x:'Im Frühling'},c:'b'},
+{t:'🌍 Natur',e:'☁️',q:'Was macht der Regen?',a:{e:'🌧️',x:'Er macht nass'},b:{e:'🔥',x:'Er macht heiß'},c:'a'},
+{t:'🌍 Natur',e:'🐪',q:'Wie nennt man eine trockene Landschaft aus Sand?',a:{e:'🏜️',x:'Wüste'},b:{e:'🌊',x:'Ozean'},c:'a'},
 {t:'🌍 Natur',e:'💨',q:'Wie nennt man sehr starken Wind?',a:{e:'🌬️',x:'Sturm'},b:{e:'☁️',x:'Wolke'},c:'a'},
-{t:'🌍 Natur',e:'🌡️',q:'Womit messen wir die Temperatur?',a:{e:'📏',x:'Lineal'},b:{e:'🌡️',x:'Thermometer'},c:'b'},
+{t:'🌍 Natur',e:'🥵',q:'Womit messen wir die Temperatur?',a:{e:'📏',x:'Lineal'},b:{e:'🌡️',x:'Thermometer'},c:'b'},
 {t:'🌍 Natur',e:'🌩️',q:'Was hört man nach einem Blitz?',a:{e:'🌈',x:'Regenbogen'},b:{e:'⛈️',x:'Donner'},c:'b'},
-{t:'🧠 Körper',e:'❤️',q:'Was pumpt das Blut durch den Körper?',a:{e:'❤️',x:'Das Herz'},b:{e:'🫁',x:'Die Lunge'},c:'a'},
-{t:'🧠 Körper',e:'👁️',q:'Womit sehen wir?',a:{e:'👂',x:'Mit den Ohren'},b:{e:'👁️',x:'Mit den Augen'},c:'b'},
+{t:'🧠 Körper',e:'🩸',q:'Was pumpt das Blut durch den Körper?',a:{e:'❤️',x:'Das Herz'},b:{e:'🫁',x:'Die Lunge'},c:'a'},
+{t:'🧠 Körper',e:'👓',q:'Womit sehen wir?',a:{e:'👂',x:'Mit den Ohren'},b:{e:'👁️',x:'Mit den Augen'},c:'b'},
 {t:'🧠 Körper',e:'🦷',q:'Was ist nach dem Essen wichtig?',a:{e:'🪥',x:'Zähne putzen'},b:{e:'😴',x:'Sofort schlafen'},c:'a'},
 {t:'🧠 Körper',e:'🍎',q:'Was ist besonders gesund?',a:{e:'🍭',x:'Süßigkeiten'},b:{e:'🥦',x:'Obst und Gemüse'},c:'b'},
-{t:'🧠 Körper',e:'👃',q:'Womit riechen wir?',a:{e:'👃',x:'Mit der Nase'},b:{e:'👄',x:'Mit dem Mund'},c:'a'},
-{t:'🧠 Körper',e:'👂',q:'Womit hören wir?',a:{e:'👁️',x:'Mit den Augen'},b:{e:'👂',x:'Mit den Ohren'},c:'b'},
-{t:'🧠 Körper',e:'🦴',q:'Was hält unseren Körper aufrecht?',a:{e:'🦴',x:'Die Knochen'},b:{e:'🖐️',x:'Die Haut'},c:'a'},
-{t:'🧠 Körper',e:'🧠',q:'Womit denken wir?',a:{e:'❤️',x:'Mit dem Herz'},b:{e:'🧠',x:'Mit dem Gehirn'},c:'b'},
-{t:'🧠 Körper',e:'💪',q:'Was wird durch Sport stärker?',a:{e:'💪',x:'Die Muskeln'},b:{e:'💇',x:'Die Haare'},c:'a'},
+{t:'🧠 Körper',e:'🌹',q:'Womit riechen wir?',a:{e:'👃',x:'Mit der Nase'},b:{e:'👄',x:'Mit dem Mund'},c:'a'},
+{t:'🧠 Körper',e:'🎶',q:'Womit hören wir?',a:{e:'👁️',x:'Mit den Augen'},b:{e:'👂',x:'Mit den Ohren'},c:'b'},
+{t:'🧠 Körper',e:'🧍',q:'Was hält unseren Körper aufrecht?',a:{e:'🦴',x:'Die Knochen'},b:{e:'🖐️',x:'Die Haut'},c:'a'},
+{t:'🧠 Körper',e:'💭',q:'Womit denken wir?',a:{e:'❤️',x:'Mit dem Herz'},b:{e:'🧠',x:'Mit dem Gehirn'},c:'b'},
+{t:'🧠 Körper',e:'🏋️',q:'Was wird durch Sport stärker?',a:{e:'💪',x:'Die Muskeln'},b:{e:'💇',x:'Die Haare'},c:'a'},
 {t:'🧠 Körper',e:'😴',q:'Wann schlafen Kinder am besten?',a:{e:'🌙',x:'Nachts'},b:{e:'☀️',x:'Mittags'},c:'a'},
 {t:'🧠 Körper',e:'☀️',q:'Was schützt die Haut vor Sonnenbrand?',a:{e:'🧴',x:'Sonnencreme'},b:{e:'🍦',x:'Eiscreme'},c:'a'},
-{t:'🧠 Körper',e:'💧',q:'Was löscht den Durst am besten?',a:{e:'🥤',x:'Limonade'},b:{e:'💧',x:'Wasser'},c:'b'},
-{t:'🧠 Körper',e:'🫁',q:'Womit atmen wir?',a:{e:'🫁',x:'Mit der Lunge'},b:{e:'❤️',x:'Mit dem Herz'},c:'a'},
+{t:'🧠 Körper',e:'🏃',q:'Was löscht den Durst am besten?',a:{e:'🥤',x:'Limonade'},b:{e:'💧',x:'Wasser'},c:'b'},
+{t:'🧠 Körper',e:'🌬️',q:'Womit atmen wir?',a:{e:'🫁',x:'Mit der Lunge'},b:{e:'❤️',x:'Mit dem Herz'},c:'a'},
 {t:'🧠 Körper',e:'🖐️',q:'Wie viele Finger haben zwei Hände zusammen?',a:{e:'🔟',x:'Zehn'},b:{e:'8️⃣',x:'Acht'},c:'a'},
-{t:'🚗 Fahrzeuge',e:'✈️',q:'Womit fliegt man durch die Luft?',a:{e:'✈️',x:'Flugzeug'},b:{e:'🚂',x:'Zug'},c:'a'},
-{t:'🚗 Fahrzeuge',e:'🚒',q:'Welches Fahrzeug kommt, wenn es brennt?',a:{e:'🚑',x:'Krankenwagen'},b:{e:'🚒',x:'Feuerwehrauto'},c:'b'},
-{t:'🚗 Fahrzeuge',e:'🚀',q:'Womit fliegen Menschen ins Weltall?',a:{e:'🚀',x:'Rakete'},b:{e:'🛳️',x:'Schiff'},c:'a'},
+{t:'🚗 Fahrzeuge',e:'☁️',q:'Womit fliegt man durch die Luft?',a:{e:'✈️',x:'Flugzeug'},b:{e:'🚂',x:'Zug'},c:'a'},
+{t:'🚗 Fahrzeuge',e:'🔥',q:'Welches Fahrzeug kommt, wenn es brennt?',a:{e:'🚑',x:'Krankenwagen'},b:{e:'🚒',x:'Feuerwehrauto'},c:'b'},
+{t:'🚗 Fahrzeuge',e:'🌌',q:'Womit fliegen Menschen ins Weltall?',a:{e:'🚀',x:'Rakete'},b:{e:'🛳️',x:'Schiff'},c:'a'},
 {t:'🚗 Fahrzeuge',e:'🚲',q:'Wie viele Räder hat ein Fahrrad?',a:{e:'2️⃣',x:'Zwei'},b:{e:'4️⃣',x:'Vier'},c:'a'},
-{t:'🚗 Fahrzeuge',e:'🚑',q:'Was bringt kranke Menschen schnell ins Krankenhaus?',a:{e:'🚌',x:'Bus'},b:{e:'🚑',x:'Krankenwagen'},c:'b'},
+{t:'🚗 Fahrzeuge',e:'🏥',q:'Was bringt kranke Menschen schnell ins Krankenhaus?',a:{e:'🚌',x:'Bus'},b:{e:'🚑',x:'Krankenwagen'},c:'b'},
 {t:'🚗 Fahrzeuge',e:'🚂',q:'Wo fährt ein Zug?',a:{e:'🛣️',x:'Auf der Straße'},b:{e:'🛤️',x:'Auf Schienen'},c:'b'},
-{t:'🚗 Fahrzeuge',e:'🚁',q:'Was hat oben einen großen Rotor?',a:{e:'🚁',x:'Hubschrauber'},b:{e:'✈️',x:'Flugzeug'},c:'a'},
-{t:'🚗 Fahrzeuge',e:'⛵',q:'Was fährt auf dem Wasser?',a:{e:'🚗',x:'Auto'},b:{e:'⛵',x:'Schiff'},c:'b'},
-{t:'🚗 Fahrzeuge',e:'🚜',q:'Welches Fahrzeug fährt auf dem Bauernhof?',a:{e:'🚜',x:'Traktor'},b:{e:'🏎️',x:'Rennauto'},c:'a'},
-{t:'🚗 Fahrzeuge',e:'🚌',q:'Was hat viele Sitze und fährt Kinder zur Schule?',a:{e:'🚌',x:'Bus'},b:{e:'🚲',x:'Fahrrad'},c:'a'},
-{t:'🍕 Essen',e:'🥛',q:'Was bekommen wir von der Kuh?',a:{e:'🥛',x:'Milch'},b:{e:'🧃',x:'Saft'},c:'a'},
+{t:'🚗 Fahrzeuge',e:'🌀',q:'Was hat oben einen großen Rotor?',a:{e:'🚁',x:'Hubschrauber'},b:{e:'✈️',x:'Flugzeug'},c:'a'},
+{t:'🚗 Fahrzeuge',e:'🌊',q:'Was fährt auf dem Wasser?',a:{e:'🚗',x:'Auto'},b:{e:'⛵',x:'Schiff'},c:'b'},
+{t:'🚗 Fahrzeuge',e:'🧑‍🌾',q:'Welches Fahrzeug fährt auf dem Bauernhof?',a:{e:'🚜',x:'Traktor'},b:{e:'🏎️',x:'Rennauto'},c:'a'},
+{t:'🚗 Fahrzeuge',e:'🏫',q:'Was hat viele Sitze und fährt Kinder zur Schule?',a:{e:'🚌',x:'Bus'},b:{e:'🚲',x:'Fahrrad'},c:'a'},
+{t:'🍕 Essen',e:'🐄',q:'Was bekommen wir von der Kuh?',a:{e:'🥛',x:'Milch'},b:{e:'🧃',x:'Saft'},c:'a'},
 {t:'🍕 Essen',e:'🥚',q:'Woher kommen die Eier?',a:{e:'🐄',x:'Von der Kuh'},b:{e:'🐔',x:'Vom Huhn'},c:'b'},
-{t:'🍕 Essen',e:'🍌',q:'Welche Frucht ist gelb und krumm?',a:{e:'🍎',x:'Apfel'},b:{e:'🍌',x:'Banane'},c:'b'},
-{t:'🍕 Essen',e:'🥕',q:'Welches Gemüse ist orange?',a:{e:'🥕',x:'Karotte'},b:{e:'🍅',x:'Tomate'},c:'a'},
-{t:'🍕 Essen',e:'🍓',q:'Welche rote Frucht hat kleine Kerne außen auf der Haut?',a:{e:'🍓',x:'Erdbeere'},b:{e:'🍒',x:'Kirsche'},c:'a'},
+{t:'🍕 Essen',e:'🐒',q:'Welche Frucht ist gelb und krumm?',a:{e:'🍎',x:'Apfel'},b:{e:'🍌',x:'Banane'},c:'b'},
+{t:'🍕 Essen',e:'🧡',q:'Welches Gemüse ist orange?',a:{e:'🥕',x:'Karotte'},b:{e:'🍅',x:'Tomate'},c:'a'},
+{t:'🍕 Essen',e:'🔍',q:'Welche rote Frucht hat kleine Kerne außen auf der Haut?',a:{e:'🍓',x:'Erdbeere'},b:{e:'🍒',x:'Kirsche'},c:'a'},
 {t:'🍕 Essen',e:'🍞',q:'Woraus backt man Brot?',a:{e:'🌾',x:'Aus Mehl'},b:{e:'🥛',x:'Aus Milch'},c:'a'},
 {t:'🍕 Essen',e:'🍯',q:'Wer macht Honig?',a:{e:'🦋',x:'Schmetterlinge'},b:{e:'🐝',x:'Bienen'},c:'b'},
 {t:'🍕 Essen',e:'🧀',q:'Woraus macht man Käse?',a:{e:'🥛',x:'Aus Milch'},b:{e:'🌾',x:'Aus Getreide'},c:'a'},
-{t:'🍕 Essen',e:'🥦',q:'Was davon ist ein grünes Gemüse?',a:{e:'🍰',x:'Kuchen'},b:{e:'🥦',x:'Brokkoli'},c:'b'},
-{t:'🍕 Essen',e:'🍋',q:'Welche gelbe Frucht schmeckt sehr sauer?',a:{e:'🍊',x:'Orange'},b:{e:'🍋',x:'Zitrone'},c:'b'},
+{t:'🍕 Essen',e:'💚',q:'Was davon ist ein grünes Gemüse?',a:{e:'🍰',x:'Kuchen'},b:{e:'🥦',x:'Brokkoli'},c:'b'},
+{t:'🍕 Essen',e:'😖',q:'Welche gelbe Frucht schmeckt sehr sauer?',a:{e:'🍊',x:'Orange'},b:{e:'🍋',x:'Zitrone'},c:'b'},
 {t:'🍕 Essen',e:'🍕',q:'Aus welchem Land kommt die Pizza?',a:{e:'🥨',x:'Deutschland'},b:{e:'🍝',x:'Italien'},c:'b'},
-{t:'🍕 Essen',e:'🍇',q:'Woraus macht man Traubensaft?',a:{e:'🍇',x:'Aus Trauben'},b:{e:'🍋',x:'Aus Zitronen'},c:'a'},
+{t:'🍕 Essen',e:'🧃',q:'Woraus macht man Traubensaft?',a:{e:'🍇',x:'Aus Trauben'},b:{e:'🍋',x:'Aus Zitronen'},c:'a'},
 {t:'🔢 Zahlen',e:'🔺',q:'Wie viele Ecken hat ein Dreieck?',a:{e:'3️⃣',x:'Drei'},b:{e:'4️⃣',x:'Vier'},c:'a'},
 {t:'🔢 Zahlen',e:'🖐️',q:'Wie viele Finger hat eine Hand?',a:{e:'4️⃣',x:'Vier'},b:{e:'5️⃣',x:'Fünf'},c:'b'},
 {t:'🔢 Zahlen',e:'📅',q:'Wie viele Tage hat eine Woche?',a:{e:'7️⃣',x:'Sieben'},b:{e:'5️⃣',x:'Fünf'},c:'a'},
 {t:'🔢 Zahlen',e:'🔵',q:'Wie viele Ecken hat ein Kreis?',a:{e:'0️⃣',x:'Keine'},b:{e:'8️⃣',x:'Acht'},c:'a'},
 {t:'🔢 Zahlen',e:'🎲',q:'Wie viele Seiten hat ein Würfel?',a:{e:'4️⃣',x:'Vier'},b:{e:'6️⃣',x:'Sechs'},c:'b'},
 {t:'🔢 Zahlen',e:'📅',q:'Wie viele Monate hat ein Jahr?',a:{e:'🔟',x:'Zehn'},b:{e:'🗓️',x:'Zwölf'},c:'b'},
-{t:'🔢 Zahlen',e:'🕛',q:'Wie viele Stunden hat ein Tag?',a:{e:'🌍',x:'24 Stunden'},b:{e:'🕛',x:'12 Stunden'},c:'a'},
-{t:'🔢 Zahlen',e:'⏱️',q:'Wie viele Minuten hat eine Stunde?',a:{e:'⏱️',x:'30 Minuten'},b:{e:'⏰',x:'60 Minuten'},c:'b'},
+{t:'🔢 Zahlen',e:'📅',q:'Wie viele Stunden hat ein Tag?',a:{e:'🌍',x:'24 Stunden'},b:{e:'🕛',x:'12 Stunden'},c:'a'},
+{t:'🔢 Zahlen',e:'🕰️',q:'Wie viele Minuten hat eine Stunde?',a:{e:'⏱️',x:'30 Minuten'},b:{e:'⏰',x:'60 Minuten'},c:'b'},
 {t:'🔢 Zahlen',e:'🟦',q:'Wie viele Ecken hat ein Rechteck?',a:{e:'4️⃣',x:'Vier'},b:{e:'3️⃣',x:'Drei'},c:'a'},
 {t:'🔢 Zahlen',e:'🧮',q:'Was ist 2 plus 2?',a:{e:'3️⃣',x:'Drei'},b:{e:'4️⃣',x:'Vier'},c:'b'},
 {t:'🔢 Zahlen',e:'🧮',q:'Was ist 5 minus 3?',a:{e:'2️⃣',x:'Zwei'},b:{e:'3️⃣',x:'Drei'},c:'a'},
 {t:'🔢 Zahlen',e:'🧮',q:'Was ist 3 mal 3?',a:{e:'6️⃣',x:'Sechs'},b:{e:'9️⃣',x:'Neun'},c:'b'},
-{t:'🎉 Feste',e:'🎄',q:'Welches Fest feiern wir im Dezember?',a:{e:'🎄',x:'Weihnachten'},b:{e:'🐣',x:'Ostern'},c:'a'},
-{t:'🎉 Feste',e:'🎭',q:'Wann verkleiden sich viele Kinder bunt?',a:{e:'🎄',x:'An Weihnachten'},b:{e:'🎭',x:'An Fasching'},c:'b'},
-{t:'🎉 Feste',e:'🐣',q:'Wann suchen Kinder bunte Eier?',a:{e:'🐣',x:'An Ostern'},b:{e:'🎄',x:'An Weihnachten'},c:'a'},
-{t:'🎉 Feste',e:'🎂',q:'Was gibt es oft am Geburtstag?',a:{e:'🎂',x:'Eine Torte'},b:{e:'🧹',x:'Hausputz'},c:'a'},
-{t:'🎉 Feste',e:'🎆',q:'Wann gibt es um Mitternacht ein Feuerwerk?',a:{e:'🎆',x:'An Silvester'},b:{e:'🌞',x:'Im Sommer'},c:'a'},
-{t:'🎨 Farben',e:'🌈',q:'Welche Farben hat ein Regenbogen?',a:{e:'🌈',x:'Viele bunte'},b:{e:'⬛',x:'Nur Schwarz und Weiß'},c:'a'},
-{t:'🎨 Farben',e:'❤️',q:'Welche Farbe hat das Herz auf dem Bild?',a:{e:'💙',x:'Blau'},b:{e:'❤️',x:'Rot'},c:'b'},
+{t:'🎉 Feste',e:'❄️',q:'Welches Fest feiern wir im Dezember?',a:{e:'🎄',x:'Weihnachten'},b:{e:'🐣',x:'Ostern'},c:'a'},
+{t:'🎉 Feste',e:'🥳',q:'Wann verkleiden sich viele Kinder bunt?',a:{e:'🎄',x:'An Weihnachten'},b:{e:'🎭',x:'An Fasching'},c:'b'},
+{t:'🎉 Feste',e:'🧺',q:'Wann suchen Kinder bunte Eier?',a:{e:'🐣',x:'An Ostern'},b:{e:'🎄',x:'An Weihnachten'},c:'a'},
+{t:'🎉 Feste',e:'🎁',q:'Was gibt es oft am Geburtstag?',a:{e:'🎂',x:'Eine Torte'},b:{e:'🧹',x:'Hausputz'},c:'a'},
+{t:'🎉 Feste',e:'🕛',q:'Wann gibt es um Mitternacht ein Feuerwerk?',a:{e:'🎆',x:'An Silvester'},b:{e:'🌞',x:'Im Sommer'},c:'a'},
+{t:'🎨 Farben',e:'🖍️',q:'Welche Farben hat ein Regenbogen?',a:{e:'🌈',x:'Viele bunte'},b:{e:'⬛',x:'Nur Schwarz und Weiß'},c:'a'},
+{t:'🎨 Farben',e:'❤️',q:'Welche Farbe hat das Herz auf dem Bild?',a:{e:'🟦',x:'Blau'},b:{e:'🟥',x:'Rot'},c:'b'},
 {t:'🎨 Farben',e:'🍋',q:'Welche Farbe hat eine Zitrone?',a:{e:'💛',x:'Gelb'},b:{e:'💜',x:'Lila'},c:'a'},
 {t:'🎨 Farben',e:'🌿',q:'Welche Farbe hat Gras?',a:{e:'💚',x:'Grün'},b:{e:'💙',x:'Blau'},c:'a'},
 {t:'🎨 Farben',e:'☁️',q:'Welche Farbe haben Wolken bei schönem Wetter?',a:{e:'⚫',x:'Schwarz'},b:{e:'⚪',x:'Weiß'},c:'b'},
@@ -719,13 +730,13 @@ const QQ=[
 {t:'🎨 Farben',e:'🌊',q:'Welche Farbe hat das Meer meistens?',a:{e:'🩷',x:'Rosa'},b:{e:'💙',x:'Blau'},c:'b'},
 {t:'🎨 Farben',e:'🍫',q:'Welche Farbe hat Milchschokolade?',a:{e:'🟤',x:'Braun'},b:{e:'🟢',x:'Grün'},c:'a'},
 {t:'🎨 Farben',e:'🦩',q:'Welche Farbe hat ein Flamingo?',a:{e:'🩷',x:'Rosa'},b:{e:'💛',x:'Gelb'},c:'a'},
-{t:'🌍 Welt',e:'🌍',q:'Auf welchem Kontinent liegt Deutschland?',a:{e:'🌍',x:'Europa'},b:{e:'🌎',x:'Amerika'},c:'a'},
+{t:'🌍 Welt',e:'🗺️',q:'Auf welchem Kontinent liegt Deutschland?',a:{e:'🌍',x:'Europa'},b:{e:'🌎',x:'Amerika'},c:'a'},
 {t:'🌍 Welt',e:'🏛️',q:'Wie heißt die Hauptstadt von Deutschland?',a:{e:'🏙️',x:'Berlin'},b:{e:'🏙️',x:'München'},c:'a'},
 {t:'🌍 Welt',e:'🏛️',q:'Wie heißt die Hauptstadt von Österreich?',a:{e:'🏙️',x:'Wien'},b:{e:'🏙️',x:'Salzburg'},c:'a'},
 {t:'🌍 Welt',e:'🏛️',q:'In welcher Stadt sitzt die Regierung der Schweiz?',a:{e:'🏙️',x:'Bern'},b:{e:'🏙️',x:'Genf'},c:'a'},
 {t:'🌍 Welt',e:'🗼',q:'In welcher Stadt steht der Eiffelturm?',a:{e:'🥐',x:'Paris'},b:{e:'🥨',x:'Berlin'},c:'a'},
 {t:'🌍 Welt',e:'🗺️',q:'Wie viele Kontinente gibt es?',a:{e:'5️⃣',x:'Fünf'},b:{e:'7️⃣',x:'Sieben'},c:'b'},
-{t:'🌍 Welt',e:'🏔️',q:'Was sind die Alpen?',a:{e:'🏔️',x:'Ein Gebirge'},b:{e:'🌊',x:'Ein Meer'},c:'a'},
+{t:'🌍 Welt',e:'🧗',q:'Was sind die Alpen?',a:{e:'🏔️',x:'Ein Gebirge'},b:{e:'🌊',x:'Ein Meer'},c:'a'},
 {t:'👔 Berufe',e:'🩺',q:'Wer hilft uns, wenn wir krank sind?',a:{e:'🧑‍⚕️',x:'Ärztin oder Arzt'},b:{e:'🧑‍🍳',x:'Koch'},c:'a'},
 {t:'👔 Berufe',e:'🔥',q:'Wer löscht ein Feuer?',a:{e:'🧑‍🚒',x:'Feuerwehr'},b:{e:'💇',x:'Friseur'},c:'a'},
 {t:'👔 Berufe',e:'📚',q:'Wer unterrichtet Kinder in der Schule?',a:{e:'🧑‍🏫',x:'Lehrerin oder Lehrer'},b:{e:'🧑‍✈️',x:'Pilot'},c:'a'},
@@ -735,24 +746,24 @@ const QQ=[
 {t:'👔 Berufe',e:'✈️',q:'Wer fliegt ein Flugzeug?',a:{e:'🧑‍✈️',x:'Pilot'},b:{e:'🚕',x:'Taxifahrer'},c:'a'},
 {t:'👔 Berufe',e:'🏗️',q:'Wer baut Häuser?',a:{e:'👷',x:'Bauarbeiter'},b:{e:'🧑‍⚕️',x:'Arzt'},c:'a'},
 {t:'👔 Berufe',e:'✂️',q:'Wer schneidet Haare?',a:{e:'💇',x:'Friseur'},b:{e:'🦷',x:'Zahnarzt'},c:'a'},
-{t:'📚 Schule',e:'✏️',q:'Womit schreibt man?',a:{e:'✏️',x:'Mit einem Stift'},b:{e:'🍴',x:'Mit einer Gabel'},c:'a'},
-{t:'📚 Schule',e:'📖',q:'Was macht man mit einem Buch?',a:{e:'📖',x:'Lesen'},b:{e:'🍽️',x:'Essen'},c:'a'},
-{t:'📚 Schule',e:'🔢',q:'Wie heißt das Rechnen mit Zahlen?',a:{e:'🎨',x:'Malen'},b:{e:'🔢',x:'Mathematik'},c:'b'},
-{t:'⚽ Sport',e:'⚽',q:'Bei welchem Sport schießt man den Ball mit dem Fuß ins Tor?',a:{e:'⚽',x:'Fußball'},b:{e:'🏀',x:'Basketball'},c:'a'},
-{t:'⚽ Sport',e:'🏊',q:'Was macht man im Schwimmbad?',a:{e:'🏊',x:'Schwimmen'},b:{e:'⛷️',x:'Skifahren'},c:'a'},
-{t:'⚽ Sport',e:'🚴',q:'Was macht man bei einem Radrennen?',a:{e:'🚴',x:'Radfahren'},b:{e:'🏇',x:'Reiten'},c:'a'},
-{t:'⚽ Sport',e:'⛷️',q:'Was braucht man zum Skifahren?',a:{e:'⛷️',x:'Schnee und Ski'},b:{e:'☀️',x:'Sand und Sonne'},c:'a'},
-{t:'⚽ Sport',e:'🎾',q:'Womit spielt man Tennis?',a:{e:'🎾',x:'Mit Schläger und Ball'},b:{e:'⚽',x:'Nur mit dem Fuß'},c:'a'},
+{t:'📚 Schule',e:'📄',q:'Womit schreibt man?',a:{e:'✏️',x:'Mit einem Stift'},b:{e:'🍴',x:'Mit einer Gabel'},c:'a'},
+{t:'📚 Schule',e:'🤓',q:'Was macht man mit einem Buch?',a:{e:'📖',x:'Lesen'},b:{e:'🍽️',x:'Essen'},c:'a'},
+{t:'📚 Schule',e:'🧮',q:'Wie heißt das Rechnen mit Zahlen?',a:{e:'🎨',x:'Malen'},b:{e:'🔢',x:'Mathematik'},c:'b'},
+{t:'⚽ Sport',e:'🥅',q:'Bei welchem Sport schießt man den Ball mit dem Fuß ins Tor?',a:{e:'⚽',x:'Fußball'},b:{e:'🏀',x:'Basketball'},c:'a'},
+{t:'⚽ Sport',e:'🩱',q:'Was macht man im Schwimmbad?',a:{e:'🏊',x:'Schwimmen'},b:{e:'⛷️',x:'Skifahren'},c:'a'},
+{t:'⚽ Sport',e:'🏁',q:'Was macht man bei einem Radrennen?',a:{e:'🚴',x:'Radfahren'},b:{e:'🏇',x:'Reiten'},c:'a'},
+{t:'⚽ Sport',e:'🏔️',q:'Was braucht man zum Skifahren?',a:{e:'⛷️',x:'Schnee und Ski'},b:{e:'☀️',x:'Sand und Sonne'},c:'a'},
+{t:'⚽ Sport',e:'🏟️',q:'Womit spielt man Tennis?',a:{e:'🎾',x:'Mit Schläger und Ball'},b:{e:'⚽',x:'Nur mit dem Fuß'},c:'a'},
 {t:'⚽ Sport',e:'🏅',q:'Welche Medaille bekommt man für den ersten Platz?',a:{e:'🥇',x:'Gold'},b:{e:'🥈',x:'Silber'},c:'a'},
-{t:'⚽ Sport',e:'🏒',q:'Welcher Sport wird auf dem Eis gespielt?',a:{e:'🏒',x:'Eishockey'},b:{e:'⚽',x:'Fußball'},c:'a'},
-{t:'🔬 Forschen',e:'🔭',q:'Womit kann man weit in den Himmel schauen?',a:{e:'🔭',x:'Teleskop'},b:{e:'🔬',x:'Mikroskop'},c:'a'},
-{t:'🔬 Forschen',e:'🔬',q:'Womit kann man winzig kleine Dinge sehen?',a:{e:'🔭',x:'Teleskop'},b:{e:'🔬',x:'Mikroskop'},c:'b'},
-{t:'🔬 Forschen',e:'🌙',q:'Was kreist um die Erde?',a:{e:'🌙',x:'Der Mond'},b:{e:'☀️',x:'Die Sonne'},c:'a'},
+{t:'⚽ Sport',e:'🧊',q:'Welcher Sport wird auf dem Eis gespielt?',a:{e:'🏒',x:'Eishockey'},b:{e:'⚽',x:'Fußball'},c:'a'},
+{t:'🔬 Forschen',e:'🌌',q:'Womit kann man weit in den Himmel schauen?',a:{e:'🔭',x:'Teleskop'},b:{e:'🔬',x:'Mikroskop'},c:'a'},
+{t:'🔬 Forschen',e:'🦠',q:'Womit kann man winzig kleine Dinge sehen?',a:{e:'🔭',x:'Teleskop'},b:{e:'🔬',x:'Mikroskop'},c:'b'},
+{t:'🔬 Forschen',e:'🌍',q:'Was kreist um die Erde?',a:{e:'🌙',x:'Der Mond'},b:{e:'☀️',x:'Die Sonne'},c:'a'},
 {t:'🔬 Forschen',e:'🚀',q:'Wer fliegt ins Weltall?',a:{e:'🧑‍🚀',x:'Astronauten'},b:{e:'🧑‍🌾',x:'Bauern'},c:'a'},
 {t:'🔬 Forschen',e:'🫖',q:'Was macht Wasser bei 100 Grad?',a:{e:'🧊',x:'Es friert'},b:{e:'♨️',x:'Es kocht'},c:'b'},
 {t:'🔬 Forschen',e:'❄️',q:'Was macht Wasser bei 0 Grad?',a:{e:'🧊',x:'Es wird zu Eis'},b:{e:'♨️',x:'Es kocht'},c:'a'},
 {t:'🔬 Forschen',e:'🌈',q:'Wie viele Farben hat ein Regenbogen?',a:{e:'5️⃣',x:'Fünf'},b:{e:'7️⃣',x:'Sieben'},c:'b'},
-{t:'🔬 Forschen',e:'🧲',q:'Was macht ein Magnet?',a:{e:'🧲',x:'Er zieht Eisen an'},b:{e:'🪣',x:'Er trägt Wasser'},c:'a'},
+{t:'🔬 Forschen',e:'📎',q:'Was macht ein Magnet?',a:{e:'🧲',x:'Er zieht Eisen an'},b:{e:'🪣',x:'Er trägt Wasser'},c:'a'},
 {t:'🔬 Forschen',e:'🪐',q:'Wie viele Planeten hat unser Sonnensystem?',a:{e:'8️⃣',x:'Acht'},b:{e:'🔟',x:'Zehn'},c:'a'},
 {t:'📖 Märchen',e:'👑',q:'Wen trifft die Prinzessin im Märchen vom Froschkönig am Brunnen?',a:{e:'🐸',x:'Einen Frosch'},b:{e:'🐻',x:'Einen Bären'},c:'a'},
 {t:'📖 Märchen',e:'🐷',q:'Wer will die Häuser der drei kleinen Schweinchen umpusten?',a:{e:'🐺',x:'Der Wolf'},b:{e:'🐰',x:'Der Hase'},c:'a'},
@@ -761,19 +772,19 @@ const QQ=[
 {t:'📖 Märchen',e:'👠',q:'Wer verliert auf dem Ball einen Schuh?',a:{e:'👸',x:'Aschenputtel'},b:{e:'😴',x:'Dornröschen'},c:'a'},
 {t:'📖 Märchen',e:'😴',q:'Wer schläft hundert Jahre lang?',a:{e:'🌹',x:'Dornröschen'},b:{e:'🍎',x:'Schneewittchen'},c:'a'},
 {t:'📖 Märchen',e:'🤥',q:'Wessen Nase wird beim Lügen länger?',a:{e:'🪵',x:'Pinocchio'},b:{e:'👧',x:'Rotkäppchen'},c:'a'},
-{t:'🎵 Musik',e:'🎹',q:'Wie viele Tasten hat ein großes Klavier?',a:{e:'🎹',x:'88'},b:{e:'🔟',x:'10'},c:'a'},
-{t:'🎵 Musik',e:'🥁',q:'Was ist ein Schlagzeug?',a:{e:'🥁',x:'Ein Trommel-Instrument'},b:{e:'🎺',x:'Ein Blasinstrument'},c:'a'},
+{t:'🎵 Musik',e:'🎹',q:'Wie viele Tasten hat ein großes Klavier?',a:{e:'🎶',x:'88'},b:{e:'🔟',x:'10'},c:'a'},
+{t:'🎵 Musik',e:'🥁',q:'Was ist ein Schlagzeug?',a:{e:'🎶',x:'Ein Trommel-Instrument'},b:{e:'🎺',x:'Ein Blasinstrument'},c:'a'},
 {t:'🎵 Musik',e:'🎸',q:'Wie viele Saiten hat eine normale Gitarre?',a:{e:'4️⃣',x:'Vier'},b:{e:'6️⃣',x:'Sechs'},c:'b'},
-{t:'🎵 Musik',e:'🎤',q:'Was macht man mit einem Mikrofon?',a:{e:'🎤',x:'Singen'},b:{e:'🔭',x:'Sterne ansehen'},c:'a'},
-{t:'💻 Technik',e:'💻',q:'Was ist ein Computer?',a:{e:'💻',x:'Eine Rechenmaschine'},b:{e:'🍳',x:'Ein Küchengerät'},c:'a'},
-{t:'💻 Technik',e:'📱',q:'Was kann man mit einem Handy machen?',a:{e:'📱',x:'Telefonieren'},b:{e:'🚗',x:'Auto fahren'},c:'a'},
-{t:'💻 Technik',e:'📺',q:'Was macht man am Fernseher?',a:{e:'📺',x:'Filme schauen'},b:{e:'🍳',x:'Kochen'},c:'a'},
+{t:'🎵 Musik',e:'🎤',q:'Was macht man mit einem Mikrofon?',a:{e:'🎵',x:'Singen'},b:{e:'🔭',x:'Sterne ansehen'},c:'a'},
+{t:'💻 Technik',e:'💻',q:'Was ist ein Computer?',a:{e:'🧮',x:'Eine Rechenmaschine'},b:{e:'🍳',x:'Ein Küchengerät'},c:'a'},
+{t:'💻 Technik',e:'📱',q:'Was kann man mit einem Handy machen?',a:{e:'📞',x:'Telefonieren'},b:{e:'🚗',x:'Auto fahren'},c:'a'},
+{t:'💻 Technik',e:'📺',q:'Was macht man am Fernseher?',a:{e:'🎬',x:'Filme schauen'},b:{e:'🍳',x:'Kochen'},c:'a'},
 {t:'💻 Technik',e:'💡',q:'Was braucht eine Lampe zum Leuchten?',a:{e:'⚡',x:'Strom'},b:{e:'💧',x:'Wasser'},c:'a'},
-{t:'💻 Technik',e:'🔋',q:'Was speichert Strom für Spielzeug?',a:{e:'🔋',x:'Eine Batterie'},b:{e:'🥕',x:'Eine Karotte'},c:'a'},
-{t:'💻 Technik',e:'📷',q:'Womit macht man Fotos?',a:{e:'📷',x:'Mit einer Kamera'},b:{e:'✏️',x:'Mit einem Stift'},c:'a'},
-{t:'💻 Technik',e:'⌚',q:'Was trägt man am Handgelenk, um die Zeit zu sehen?',a:{e:'⌚',x:'Eine Uhr'},b:{e:'📏',x:'Ein Lineal'},c:'a'},
-{t:'💻 Technik',e:'🌐',q:'Was ist das Internet?',a:{e:'🌐',x:'Ein weltweites Netz'},b:{e:'🧶',x:'Ein Wollknäuel'},c:'a'},
-{t:'💻 Technik',e:'🖨️',q:'Was macht ein Drucker?',a:{e:'🖨️',x:'Er druckt auf Papier'},b:{e:'🎵',x:'Er spielt Musik'},c:'a'},
+{t:'💻 Technik',e:'🧸',q:'Was speichert Strom für Spielzeug?',a:{e:'🔋',x:'Eine Batterie'},b:{e:'🥕',x:'Eine Karotte'},c:'a'},
+{t:'💻 Technik',e:'🖼️',q:'Womit macht man Fotos?',a:{e:'📷',x:'Mit einer Kamera'},b:{e:'✏️',x:'Mit einem Stift'},c:'a'},
+{t:'💻 Technik',e:'👋',q:'Was trägt man am Handgelenk, um die Zeit zu sehen?',a:{e:'⌚',x:'Eine Uhr'},b:{e:'📏',x:'Ein Lineal'},c:'a'},
+{t:'💻 Technik',e:'🛰️',q:'Was ist das Internet?',a:{e:'🌐',x:'Ein weltweites Netz'},b:{e:'🧶',x:'Ein Wollknäuel'},c:'a'},
+{t:'💻 Technik',e:'📄',q:'Was macht ein Drucker?',a:{e:'🖨️',x:'Er druckt auf Papier'},b:{e:'🎵',x:'Er spielt Musik'},c:'a'},
 ];
 
 /* SCHATTEN: nur Ganzkörper-Bilder, damit sich die Umrisse deutlich unterscheiden */
@@ -887,10 +898,16 @@ const MEM_SETS=[
 ];
 const CP_EMOJIS=['🍎','⭐','🍌','🐱','🌸','🎈','🍓','⚽'];
 
-/* PWA: Service Worker registrieren – neue Version installiert: Seite einmal automatisch neu laden */
+/* PWA: Service Worker registrieren – neue Version installiert: neu laden, aber nie mitten in einer Lernrunde.
+   Ist gerade ein Spiel offen, wird das Update gemerkt und beim nächsten show('hub') geladen. */
+var swUpdatePending=false;
+function swApplyUpdate(){swUpdatePending=false;location.reload();}
 if('serviceWorker' in navigator){
-  let swReloaded=false;const hadCtrl=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtrl&&!swReloaded){swReloaded=true;location.reload();}});
+  const hadCtrl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!hadCtrl||swUpdatePending)return;
+    if(currentScreen==='hub')swApplyUpdate();else swUpdatePending=true;
+  });
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(e=>console.log('SW failed',e));
   });
@@ -972,6 +989,7 @@ function show(name,fromHistory){
     lastGame=name;FX.music.start('zen');openGame(GAMES[name]);
   }
   if(!fromHistory)syncHistory(name);
+  if(name==='hub'&&swUpdatePending)setTimeout(swApplyUpdate,60);  // gemerktes App-Update jetzt einspielen
 }
 /* Zurück-Taste (Android/Browser) führt aus einem Spiel zum Dojo statt aus der App */
 function syncHistory(name){
@@ -1222,9 +1240,12 @@ defineGame('quiz',{title:'Feuer-Quiz',icon:'🔥',sub:'Höre genau hin, junger N
     const q=s.deck[s.i];let A=q.a,B=q.b,cor=q.c;
     if(Math.random()<.5){[A,B]=[B,A];cor=cor==='a'?'b':'a';}  // richtige Antwort nicht immer an derselben Stelle
     const right=cor==='a'?A:B;
+    // Absicherung: Fragebild darf die Lösung nicht verraten → dann Themen-Emoji zeigen
+    const noVS=x=>String(x).replace(/\uFE0F/g,'');
+    const qe=noVS(q.e)===noVS(right.e)?(q.t.split(' ')[0]||'❓'):q.e;
     const opt=(o,L)=>({key:L,value:L.toLowerCase(),aria:`${L}: ${o.x}`,cls:L==='B'?'opt-b':'',
       html:`<div class="ab-inner"><div class="ab-label" aria-hidden="true">${L}</div><div class="ab-emoji-area" aria-hidden="true">${o.e}</div><div class="ab-text">${o.x}</div></div>`});
-    return{badge:q.t,prompt:`<span class="qemoji-big" aria-hidden="true">${q.e}</span>${speakBtn()}<div class="q-text-display">${q.q}</div>`,
+    return{badge:q.t,prompt:`<span class="qemoji-big" aria-hidden="true">${qe}</span>${speakBtn()}<div class="q-text-display">${q.q}</div>`,
       wrapClass:'ab-choices',choiceClass:'ab-btn',choices:[opt(A,'A'),opt(B,'B')],correct:cor,
       say:`${q.q} ... A: ${A.x} ... oder B: ${B.x}?`,rate:.86,
       sayOk:'Richtig!',sayBad:`Fast! Die Antwort ist: ${right.x}.`,badText:`Richtig ist: ${right.x}`,summary:()=>`${q.e} ${q.q}`};
