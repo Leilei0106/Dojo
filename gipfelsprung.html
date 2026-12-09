@@ -130,7 +130,7 @@ body.touch.landscape .pad button{pointer-events:auto}
 /* ---------- Kleine Bildschirme ---------- */
 @media(max-width:420px){.back{padding:8px 12px}.back .lbl{display:none}h1{font-size:16px}h1 svg{display:none}.pad{gap:6px;padding-left:8px;padding-right:8px}.pad .lr,.pad .act{gap:8px}.pad button{width:68px;height:72px;font-size:12px}.pad .atk{width:74px}.pad .jump{width:104px}.card{padding:18px 14px 16px}.card h2{font-size:23px}}
 @media(max-width:350px){h1{display:none}header{justify-content:space-between}.pad button{width:58px}.pad .atk{width:64px}.pad .jump{width:88px}.pad button svg{width:34px;height:34px}}
-@media(max-height:520px){header{padding:4px 12px}.back,.iconbtn{min-height:40px;min-width:40px}h1{font-size:20px}.card h2{font-size:21px}.card{padding:14px 16px}}
+@media(max-height:520px){header{padding:4px 12px}.back,.iconbtn{min-height:44px;min-width:44px}h1{font-size:20px}.card h2{font-size:21px}.card{padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){.card,.ov,.stars span.on{animation:none}}
 </style>
 </head>
@@ -189,19 +189,19 @@ const SWORD = { dur:.22, active:.15, cool:.30, reach:50, buffer:.14, hitstop:.06
    foes: Gegnertypen pro Berg (ball = Schneeball, ghost = Eisgeist, crab = Schneekrabbe) */
 const LEVELS = [
   { name:'Schneehügel', tod:'Morgengrauen', floors:6, foes:['ball'], espeed:32, stones:0, holes:.6, icicles:null, par:45,
-    sky:['#2c2f7a','#5a4fa6','#8a5084'], far:'#443d7c', near:'#2e295c', cap:'#ad94c2', haze:'#8a5084', body:'sun', bodyCol:'#ffc49a', bodyY:.64,
-    starsA:.3, snow:16, clouds:'rgba(255,200,230,.11)', ice:['#f2fcff','#a8e8ff','#52b6e4'], ui:['#6b4f93','#c4728a'] },
+    sky:['#4b4fb0','#a77fd6','#ffc196'], far:'#a596dc', mid:'#8577c8', near:'#6658ad', cap:'#d9c8f4', body:'sun', bodyCol:'#ffe1b0', bodyY:.25,
+    starsA:.3, snow:16, clouds:'rgba(255,228,240,.6)', ice:['#eefaff','#94dcfb','#3aa2dc'], ui:['#6b4f93','#c4728a'] },
   { name:'Frostgrat', tod:'Sonniger Tag', floors:8, foes:['ball','ball'], espeed:40, stones:1, holes:.45, icicles:null, par:65,
-    sky:['#1c56b0','#2860b0','#2a5ca4'], far:'#22467c', near:'#193666', cap:'#7a9ccc', haze:'#2a5ca4', body:'sun', bodyCol:'#ffe79a', bodyY:.2,
-    starsA:0, snow:8, clouds:'rgba(200,225,255,.1)', ice:['#f6fdff','#b0ecff','#4cb2e6'], ui:['#3f8fd6','#1f5fae'] },
+    sky:['#2a7fe0','#62bcff','#dcf4ff'], far:'#b6d6f6', mid:'#8db7e8', near:'#6a96d6', cap:'#cfe6ff', body:'sun', bodyCol:'#fff6cf', bodyY:.14,
+    starsA:0, snow:8, clouds:'rgba(255,255,255,.9)', ice:['#f2fcff','#9ae0fb','#2f9edc'], ui:['#3f8fd6','#1f5fae'] },
   { name:'Kristallwand', tod:'Abendrot', floors:10, foes:['ball','ghost','ball'], espeed:48, stones:1, holes:.4, icicles:[4.6,7.4], par:85,
-    sky:['#3c2070','#7a3470','#9a4462'], far:'#62305e', near:'#44224c', cap:'#c8969f', haze:'#9a4462', body:'sun', bodyCol:'#ffb060', bodyY:.64,
-    starsA:.25, snow:14, clouds:'rgba(255,190,170,.11)', ice:['#fff0ff','#d6ceff','#7f90ea'], ui:['#a3405e','#5a2148'] },
+    sky:['#4e2a86','#d4567c','#ffb35c'], far:'#c27896', mid:'#a0507e', near:'#7a3670', cap:'#ffd6e2', body:'sun', bodyCol:'#ffc463', bodyY:.32,
+    starsA:.25, snow:14, clouds:'rgba(255,205,180,.55)', ice:['#fff0ff','#cec2ff','#6f80e6'], ui:['#a3405e','#5a2148'] },
   { name:'Sturmspitze', tod:'Mondnacht', floors:12, foes:['ball','crab','ghost','ball'], espeed:56, stones:1, holes:.35, icicles:[3.3,5.8], par:105,
-    sky:['#141b52','#2b3a94','#4a58b0'], far:'#2c377a', near:'#1d2560', cap:'#98a8e0', haze:'#4a58b0', body:'moon', bodyCol:'#FFE9B0', bodyY:.14,
-    starsA:1, snow:42, wind:40, ice:['#e6faff','#96e6ff','#3aa6dc'], ui:['#232a5c','#0b1026'] },
+    sky:['#18205c','#30409e','#6070cc'], far:'#5060b0', mid:'#3f4c9e', near:'#303c86', cap:'#c4d0ff', body:'moon', bodyCol:'#FFE9B0', bodyY:.14,
+    starsA:1, snow:42, wind:40, clouds:'rgba(190,205,255,.22)', ice:['#e6faff','#96e6ff','#3aa6dc'], ui:['#232a5c','#0b1026'] },
   { name:'Polarlicht-Gipfel', tod:'Polarnacht', floors:14, foes:['ball','crab','ghost','crab','ghost'], espeed:64, stones:2, holes:.3, icicles:[2.5,4.6], par:125,
-    sky:['#071a3a','#0d3c5e','#145868'], far:'#143f56', near:'#0e2e44', cap:'#78aeae', haze:'#145868', body:'moon', bodyCol:'#eefaff', bodyY:.1,
+    sky:['#0a2046','#124a6e','#22828e'], far:'#307e92', mid:'#22687f', near:'#1a526c', cap:'#bff2ec', body:'moon', bodyCol:'#eefaff', bodyY:.1,
     starsA:1, snow:24, aurora:true, ice:['#eafff8','#94f7da','#2cb6a6'], ui:['#0e5a5c','#061a2c'] }
 ];
 const FOE = {
@@ -800,33 +800,34 @@ function updateSnow(dt){
 function rr(x, y, w, h, r){ cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }
 
 // Kacheln einmal pro Berg vorzeichnen (schneller als jedes Bild neu)
+const BLOCK_LINE = '#141a4a';   // dunkles Blau-Indigo fuer die Blockkontur
 function makeTiles(lv){
   const S = 4, mk = draw => { const c = document.createElement('canvas'); c.width = TW * S; c.height = TH * S; const g = c.getContext('2d'); g.scale(S, S); draw(g); return c; };
   const round = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
   const star = (g, x, y, s) => { g.beginPath(); g.moveTo(x, y - s); g.lineTo(x + s * .28, y - s * .28); g.lineTo(x + s, y); g.lineTo(x + s * .28, y + s * .28); g.lineTo(x, y + s); g.lineTo(x - s * .28, y + s * .28); g.lineTo(x - s, y); g.lineTo(x - s * .28, y - s * .28); g.closePath(); g.fill(); };
   const iceTile = v => mk(g => {
-    // dunkle Kontur, damit das Eis auch vor hellem Himmel klar absteht
-    g.fillStyle = 'rgba(14,40,90,.6)'; round(g, .5, .5, TW - 1, TH - 1, 5.5); g.fill();
+    // kraeftige dunkle Kontur (2 px Indigo): das Eis steht vor jedem Himmel und jedem Schneegipfel klar ab
+    g.fillStyle = BLOCK_LINE; round(g, 0, 0, TW, TH, 6); g.fill();
     const gr = g.createLinearGradient(0, 0, 0, TH); gr.addColorStop(0, lv.ice[0]); gr.addColorStop(.42, lv.ice[1]); gr.addColorStop(1, lv.ice[2]);
-    g.fillStyle = gr; round(g, 1.5, 1.5, TW - 3, TH - 3, 4.5); g.fill();
-    g.save(); round(g, 1.5, 1.5, TW - 3, TH - 3, 4.5); g.clip();
+    g.fillStyle = gr; round(g, 2, 2, TW - 4, TH - 4, 4.2); g.fill();
+    g.save(); round(g, 2, 2, TW - 4, TH - 4, 4.2); g.clip();
     g.fillStyle = 'rgba(10,50,110,.2)'; g.fillRect(0, TH - 6, TW, 6);                       // Unterkante dunkler
     const o = v * 7;                                                                          // schraege Glanzstreifen
     g.fillStyle = 'rgba(255,255,255,.36)'; g.beginPath(); g.moveTo(4 + o, TH); g.lineTo(12 + o, TH); g.lineTo(22 + o, 0); g.lineTo(14 + o, 0); g.closePath(); g.fill();
     g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.moveTo(15 + o, TH); g.lineTo(17.5 + o, TH); g.lineTo(27.5 + o, 0); g.lineTo(25 + o, 0); g.closePath(); g.fill();
     g.restore();
     g.fillStyle = 'rgba(255,255,255,.95)'; round(g, 3.5, 2.5, TW - 7, 3, 1.5); g.fill(); g.fillRect(3.5, 2.5, 2.5, 8);   // heller Rand oben
-    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1; round(g, 2.2, 2.2, TW - 4.4, TH - 4.4, 4); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1; round(g, 2.7, 2.7, TW - 5.4, TH - 5.4, 3.6); g.stroke();
     if(!v){ g.strokeStyle = 'rgba(20,70,130,.42)'; g.beginPath(); g.moveTo(22, 9); g.lineTo(25, 14); g.lineTo(23, 18); g.moveTo(25, 14); g.lineTo(28, 15); g.stroke(); }
     g.fillStyle = '#fff'; star(g, v ? 10 : 26, v ? 15 : 7.5, 2.4);
   });
   const stone = mk(g => {
-    g.fillStyle = '#20243a'; round(g, .5, .5, TW - 1, TH - 1, 4); g.fill();
-    const gr = g.createLinearGradient(0, 0, 0, TH); gr.addColorStop(0, '#858cab'); gr.addColorStop(1, '#4d536e');
-    g.fillStyle = gr; round(g, 1.5, 1.5, TW - 3, TH - 3, 3.5); g.fill();
+    g.fillStyle = BLOCK_LINE; round(g, 0, 0, TW, TH, 4.5); g.fill();
+    const gr = g.createLinearGradient(0, 0, 0, TH); gr.addColorStop(0, '#8a91b0'); gr.addColorStop(1, '#4d536e');
+    g.fillStyle = gr; round(g, 2, 2, TW - 4, TH - 4, 3); g.fill();
     g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(4, 10, 9, 2); g.fillRect(19, 15, 8, 2);
     g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(15, 9, 2, 10); g.fillRect(4, 19, 24, 2);
-    g.fillStyle = '#fff'; round(g, 1, 0, TW - 2, 6, 3); g.fill();                          // Schneehaube
+    g.fillStyle = '#fff'; round(g, 2, 1, TW - 4, 5.5, 2.6); g.fill();                      // Schneehaube
     g.beginPath(); g.arc(7, 6, 2.6, 0, Math.PI * 2); g.arc(21, 6.3, 2, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#cde5f6'; g.fillRect(2, 5, TW - 4, 1.2);
   });
@@ -839,7 +840,12 @@ function makeTiles(lv){
     g.beginPath(); g.arc(9, 8, 3, 0, Math.PI * 2); g.arc(24, 8, 2.4, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#cde5f6'; g.fillRect(0, 6.5, TW, 1.5);
   });
-  return { ice:iceTile(0), ice2:iceTile(1), stone, ground };
+  // weicher Schlagschatten unter einem Block (wird nur unter Bloecken mit freiem Feld darunter gezeichnet)
+  const shadow = document.createElement('canvas'); shadow.width = TW * S; shadow.height = 10 * S;
+  { const g = shadow.getContext('2d'), sg = g.createLinearGradient(0, 0, 0, shadow.height);
+    sg.addColorStop(0, 'rgba(8,10,40,.42)'); sg.addColorStop(.45, 'rgba(8,10,40,.16)'); sg.addColorStop(1, 'rgba(8,10,40,0)');
+    g.fillStyle = sg; g.fillRect(0, 0, shadow.width, shadow.height); }
+  return { ice:iceTile(0), ice2:iceTile(1), stone, ground, shadow };
 }
 
 // Bergketten fuer den Parallax-Hintergrund (fest pro Berg, damit nichts flackert)
@@ -847,35 +853,41 @@ function makeRidges(seed){
   const R = seeded(seed * 97 + 13);
   const layer = (wMin, wMax, hMin, hMax) => {
     const pk = []; let x = -30 - R() * 40;
-    while(x < W + 80){ const w = wMin + R() * (wMax - wMin); pk.push({ x, w, h:hMin + R() * (hMax - hMin), cap:.26 + R() * .1, sk:(R() - .5) * .3 }); x += w * (.5 + R() * .3); }
+    while(x < W + 80){ const w = wMin + R() * (wMax - wMin); pk.push({ x, w, h:hMin + R() * (hMax - hMin), cap:.3 + R() * .14, sk:(R() - .5) * .3 }); x += w * (.42 + R() * .3); }
     return pk;
   };
-  return { far:layer(150, 230, 60, 115), near:layer(110, 180, 34, 72),
-           clouds:Array.from({ length:4 }, () => ({ x:R() * W, y:.1 + R() * .3, s:.6 + R() * .6, v:3 + R() * 6 })) };
+  return { far:layer(120, 200, 120, 200), mid:layer(90, 160, 80, 140), near:layer(70, 130, 50, 100),
+           clouds:Array.from({ length:5 }, () => ({ x:R() * W, y:.08 + R() * .4, s:.6 + R() * .7, v:4 + R() * 8 })) };
 }
 
 /* Hintergrund-Ketten: einmal je Berg/Groesse in eine Offscreen-Canvas zeichnen,
-   danach jedes Bild nur noch verschoben einblenden (Parallax). Dunkler und ruhiger
-   als das Spielfeld, Schneekappen getoent und halb durchsichtig, unten leichter Dunst. */
+   danach jedes Bild nur noch verschoben einblenden (Parallax). Kraeftige Farben wie der Himmel,
+   hintere Ketten mit Luftperspektive (zum Himmel hin aufgehellt), Schneekappen leicht getoent. */
 let rangeCache = null;
-function rangeCanvas(peaks, col, cap, capA, haze, hazeA, body, k){
-  const top = Math.ceil(Math.max(...peaks.map(q => q.h))) + 4, ch = top + body;
+const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixCol = (a, b, t) => { const A = hexRgb(a), B = hexRgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; };
+function rangeCanvas(peaks, col, cap, air, body, k, hs){
+  const top = Math.ceil(Math.max(...peaks.map(q => q.h)) * hs) + 4, ch = top + body;
   const c = document.createElement('canvas'); c.width = Math.ceil(W * k); c.height = Math.ceil(ch * k);
   const g = c.getContext('2d'); g.scale(k, k);
   g.fillStyle = col; g.fillRect(0, top - 1, W, body + 1);
   for(const q of peaks){
-    const ax = q.x + q.sk * q.w, pt = top - q.h, l = q.x - q.w / 2, r = q.x + q.w / 2;
+    const qh = q.h * hs, ax = q.x + q.sk * q.w, pt = top - qh, l = q.x - q.w / 2, r = q.x + q.w / 2;
     if(r < -10 || l > W + 10) continue;
     g.fillStyle = col; g.beginPath(); g.moveTo(l, top); g.lineTo(ax, pt); g.lineTo(r, top); g.closePath(); g.fill();
-    g.fillStyle = 'rgba(6,8,24,.16)'; g.beginPath(); g.moveTo(ax, pt); g.lineTo(r, top); g.lineTo(ax + (r - ax) * .25, top); g.closePath(); g.fill();   // Schattenseite
-    const d = q.h * q.cap, xl = ax + (l - ax) * q.cap, xr = ax + (r - ax) * q.cap;          // Schneekappe mit weichem Zackenrand
-    g.globalAlpha = capA; g.fillStyle = cap; g.beginPath(); g.moveTo(ax, pt); g.lineTo(xl, pt + d);
-    for(let i = 1; i < 4; i++) g.lineTo(xl + (xr - xl) * i / 4, pt + d * (i % 2 ? .7 : 1));
-    g.lineTo(xr, pt + d); g.closePath(); g.fill(); g.globalAlpha = 1;
+    g.fillStyle = 'rgba(10,14,40,.17)'; g.beginPath(); g.moveTo(ax, pt); g.lineTo(r, top); g.lineTo(ax + (r - ax) * .2, top); g.closePath(); g.fill();   // Schattenseite
+    const d = qh * q.cap, xl = ax + (l - ax) * q.cap, xr = ax + (r - ax) * q.cap;           // Schneehaube mit Zackenrand
+    g.fillStyle = cap; g.beginPath(); g.moveTo(ax, pt); g.lineTo(xl, pt + d);
+    for(let i = 1; i < 5; i++) g.lineTo(xl + (xr - xl) * i / 5, pt + d * (i % 2 ? .62 : 1.02));
+    g.lineTo(xr, pt + d); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(60,80,150,.22)'; g.beginPath(); g.moveTo(ax, pt); g.lineTo(xr, pt + d); g.lineTo(xl + (xr - xl) * .8, pt + d * 1.02); g.lineTo(ax + (xr - ax) * .12, pt + d * .7); g.closePath(); g.fill();
   }
-  const hz = g.createLinearGradient(0, top - 60, 0, top + body * .5);           // Dunst zum Fuss der Kette hin
-  hz.addColorStop(0, 'rgba(0,0,0,0)'); hz.addColorStop(1, haze);
-  g.globalAlpha = hazeA; g.fillStyle = hz; g.fillRect(0, 0, W, ch); g.globalAlpha = 1;
+  if(air){                                                                       // Luftperspektive: zum Fuss hin im Himmelsdunst
+    const hz = g.createLinearGradient(0, top - 120, 0, top + 40);
+    hz.addColorStop(0, 'rgba(0,0,0,0)'); hz.addColorStop(1, air);
+    g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .35; g.fillStyle = hz; g.fillRect(0, 0, W, ch);
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  }
   return { c, top, ch };
 }
 function ensureRanges(){
@@ -884,11 +896,13 @@ function ensureRanges(){
   const lv = L, h = viewH;
   const sky = document.createElement('canvas'); sky.width = Math.ceil(W * k); sky.height = Math.ceil(h * k);   // Himmelsverlauf ebenfalls vorzeichnen
   const sg = sky.getContext('2d'), g = sg.createLinearGradient(0, 0, 0, sky.height);
-  g.addColorStop(0, lv.sky[0]); g.addColorStop(.5, lv.sky[1]); g.addColorStop(.85, lv.sky[2]);
+  g.addColorStop(0, lv.sky[0]); g.addColorStop(.55, lv.sky[1]); g.addColorStop(1, lv.sky[2]);
   sg.fillStyle = g; sg.fillRect(0, 0, sky.width, sky.height);
+  const hz = lv.sky[2], hs = clamp(h / 560, .62, 1);                              // Horizontfarbe; bei flacher Sicht niedrigere Gipfel, damit Himmel bleibt
   rangeCache = { key, sky,
-    far:rangeCanvas(ridges.far, lv.far, lv.cap, .4, lv.haze, .28, Math.ceil(h * .32), k),
-    near:rangeCanvas(ridges.near, lv.near, lv.cap, .36, lv.near, 0, Math.ceil(h * .2), k) };
+    far:rangeCanvas(ridges.far, mixCol(lv.far, hz, .22), mixCol(lv.cap, hz, .25), hz, Math.ceil(h * .56) + 4, k, hs),
+    mid:rangeCanvas(ridges.mid, mixCol(lv.mid, hz, .1), mixCol(lv.cap, '#ffffff', .15), hz, Math.ceil(h * .39) + 4, k, hs),
+    near:rangeCanvas(ridges.near, lv.near, mixCol(lv.cap, '#ffffff', .35), null, Math.ceil(h * .2) + 4, k, hs) };
   return rangeCache;
 }
 
@@ -900,27 +914,40 @@ function drawSky(){
   if(lv.starsA){
     cx.fillStyle = '#fff';
     for(let i = 0; i < 46; i++){
-      const sx = (i * 89.7) % W, sy = ((i * 53.3) % (h * .6) + climb * .03) % (h * .65), tw = REDUCED ? .7 : .45 + .45 * Math.sin(time * 2 + i);
-      cx.globalAlpha = lv.starsA * tw * .8; const s = i % 5 === 0 ? 2 : 1.2; cx.fillRect(sx, sy, s, s);
+      const sx = (i * 89.7) % W, sy = ((i * 53.3) % (h * .7) + climb * .03) % (h * .75), tw = REDUCED ? .7 : .45 + .45 * Math.sin(time * 2 + i);
+      cx.globalAlpha = lv.starsA * tw; const s = i % 5 === 0 ? 2.2 : 1.3; cx.fillRect(sx, sy, s, s);
     }
     cx.globalAlpha = 1;
   }
-  // Sonne oder Mond mit sanftem Schimmer (gedaempft, damit Eisbloecke davor klar abstehen)
-  const by = Math.max(HUD_H + 26, h * lv.bodyY) + climb * .05, bx = W - 70, sun = lv.body === 'sun';   // nie unter der Anzeigeleiste
-  const glow = cx.createRadialGradient(bx, by, 6, bx, by, 90);
-  glow.addColorStop(0, sun ? `rgba(255,210,150,${lv.bodyY < .4 ? .12 : .24})` : `rgba(220,230,255,${lv.aurora ? .05 : .12})`); glow.addColorStop(1, 'rgba(255,220,150,0)');
-  cx.fillStyle = glow; cx.fillRect(bx - 90, by - 90, 180, 180);
-  if(sun){
-    cx.save(); cx.translate(bx, by); cx.rotate(REDUCED ? 0 : time * .08); cx.fillStyle = lv.bodyY < .4 ? 'rgba(255,230,180,.05)' : 'rgba(255,220,170,.08)';
-    for(let i = 0; i < 12; i++){ cx.rotate(Math.PI / 6); cx.beginPath(); cx.moveTo(-5, 28); cx.lineTo(5, 28); cx.lineTo(0, 70); cx.closePath(); cx.fill(); }
+  // Polarlicht
+  if(lv.aurora){
+    cx.save(); cx.globalCompositeOperation = 'lighter';
+    const tt = REDUCED ? 0 : time, a0 = HUD_H, a1 = a0 + 200;
+    for(let b = 0; b < 3; b++){
+      const ag = cx.createLinearGradient(0, a0, 0, a1);
+      ag.addColorStop(0, 'rgba(80,255,190,0)'); ag.addColorStop(.5, b === 1 ? 'rgba(170,120,255,.32)' : 'rgba(80,255,190,.22)'); ag.addColorStop(1, 'rgba(80,255,190,0)');
+      cx.fillStyle = ag; cx.beginPath(); cx.moveTo(0, a1);
+      for(let x = 0; x <= W; x += 16) cx.lineTo(x, a0 + 40 + b * 28 + Math.sin(x * .02 + tt * .5 + b * 2) * 26 + Math.sin(x * .05 - tt * .3) * 10);
+      cx.lineTo(W, a1); cx.closePath(); cx.fill();
+    }
     cx.restore();
-    cx.globalAlpha = .8; cx.fillStyle = lv.bodyCol; cx.beginPath(); cx.arc(bx, by, 18, 0, Math.PI * 2); cx.fill(); cx.globalAlpha = 1;
-  }else{
-    cx.fillStyle = lv.bodyCol; cx.globalAlpha = .85;
-    cx.save(); cx.beginPath(); cx.arc(bx, by, 15, 0, Math.PI * 2); cx.clip(); cx.beginPath(); cx.rect(bx - 20, by - 20, 40, 40); cx.arc(bx + 7, by - 4, 13, 0, Math.PI * 2); cx.fill('evenodd'); cx.restore();
-    cx.globalAlpha = 1;
   }
-  // Wolken (zart, damit sie nicht mit dem Eis verwechselt werden)
+  // Sonne oder Mond mit Lichtschimmer (nie unter der Anzeigeleiste)
+  const by = Math.max(HUD_H + 34, h * lv.bodyY) + climb * .05, bx = W - 70, sun = lv.body === 'sun';
+  const glow = cx.createRadialGradient(bx, by, 8, bx, by, 120);
+  glow.addColorStop(0, sun ? 'rgba(255,235,170,.7)' : 'rgba(255,236,190,.4)'); glow.addColorStop(.4, sun ? 'rgba(255,220,150,.22)' : 'rgba(200,220,255,.12)'); glow.addColorStop(1, 'rgba(255,220,150,0)');
+  cx.fillStyle = glow; cx.fillRect(bx - 120, by - 120, 240, 240);
+  if(sun){
+    cx.save(); cx.translate(bx, by); cx.rotate(REDUCED ? 0 : time * .08); cx.fillStyle = 'rgba(255,240,190,.16)';
+    for(let i = 0; i < 12; i++){ cx.rotate(Math.PI / 6); cx.beginPath(); cx.moveTo(-5, 34); cx.lineTo(5, 34); cx.lineTo(0, 92); cx.closePath(); cx.fill(); }
+    cx.restore();
+    const sg = cx.createRadialGradient(bx - 8, by - 8, 4, bx, by, 28); sg.addColorStop(0, '#fffdf2'); sg.addColorStop(1, lv.bodyCol);
+    cx.fillStyle = sg; cx.beginPath(); cx.arc(bx, by, 27, 0, Math.PI * 2); cx.fill();
+  }else{
+    cx.fillStyle = lv.bodyCol;
+    cx.save(); cx.beginPath(); cx.arc(bx, by, 24, 0, Math.PI * 2); cx.clip(); cx.beginPath(); cx.rect(bx - 30, by - 30, 60, 60); cx.arc(bx + 10, by - 7, 20, 0, Math.PI * 2); cx.fill('evenodd'); cx.restore();
+  }
+  // Wolken
   if(lv.clouds){
     cx.fillStyle = lv.clouds;
     for(const c of ridges.clouds){
@@ -928,30 +955,20 @@ function drawSky(){
       cx.beginPath(); cx.ellipse(x, y, 34 * c.s, 11 * c.s, 0, 0, Math.PI * 2); cx.ellipse(x + 18 * c.s, y - 7 * c.s, 20 * c.s, 12 * c.s, 0, 0, Math.PI * 2); cx.ellipse(x - 16 * c.s, y - 3 * c.s, 16 * c.s, 9 * c.s, 0, 0, Math.PI * 2); cx.fill();
     }
   }
-  // Polarlicht am Himmel ueber den Bergen (hinter den Ketten)
-  if(lv.aurora){
-    cx.save(); cx.globalCompositeOperation = 'lighter';
-    const tt = REDUCED ? 0 : time, a0 = HUD_H + 10, a1 = Math.min(h * .62, a0 + 190);
-    for(let b = 0; b < 3; b++){
-      const ag = cx.createLinearGradient(0, a0, 0, a1);
-      ag.addColorStop(0, 'rgba(80,255,190,0)'); ag.addColorStop(.5, b === 1 ? 'rgba(150,90,255,.22)' : 'rgba(40,215,150,.1)'); ag.addColorStop(1, 'rgba(80,255,190,0)');
-      cx.fillStyle = ag; cx.beginPath(); cx.moveTo(0, a1);
-      for(let x = 0; x <= W; x += 16) cx.lineTo(x, a0 + 30 + b * 26 + Math.sin(x * .02 + tt * .5 + b * 2) * 22 + Math.sin(x * .05 - tt * .3) * 8);
-      cx.lineTo(W, a1); cx.closePath(); cx.fill();
-    }
-    cx.restore();
-  }
-  // zwei ruhige Bergketten im unteren Bereich: 1:1-Pixelkopie aus dem Zwischenspeicher, nur verschoben
+  // drei Bergketten mit Schneegipfeln: 1:1-Pixelkopie aus dem Zwischenspeicher, nur verschoben (Parallax)
   const blit = (img, y) => { y = Math.round(y * k); const sh = Math.min(img.height, dh - y); if(sh > 0) cx.drawImage(img, 0, 0, img.width, sh, 0, y, img.width, sh); };
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0);
-  blit(rc.far.c, h * .70 + climb * .06 - rc.far.top);
-  blit(rc.near.c, h * .88 + climb * .12 - rc.near.top);
+  blit(rc.far.c, h * .46 + climb * .07 - rc.far.top);
+  blit(rc.mid.c, h * .63 + climb * .15 - rc.mid.top);
+  blit(rc.near.c, h * .82 + climb * .27 - rc.near.top);
   cx.restore();
 }
 
 function drawTiles(){
   const r0 = Math.max(0, Math.floor(camY / TH) - 1), r1 = Math.min(ROWS - 1, Math.ceil((camY + playH()) / TH) + 1);
   const g0 = rowOf(0);
+  // zuerst Schlagschatten unter jeder Blockreihe, dann die Bloecke
+  for(let r = r0; r <= r1; r++) for(let c = 0; c < COLS; c++) if(G[r][c] && r < ROWS - 1 && !G[r + 1][c]) cx.drawImage(tiles.shadow, c * TW + 1, (r + 1) * TH - 1, TW - 2, 10);
   for(let r = r0; r <= r1; r++) for(let c = 0; c < COLS; c++){
     const t = G[r][c]; if(!t) continue;
     cx.drawImage(t === 1 ? ((r * 7 + c * 3) % 3 ? tiles.ice : tiles.ice2) : r === g0 ? tiles.ground : tiles.stone, c * TW, r * TH, TW, TH);
@@ -1229,7 +1246,7 @@ function heart(x, y, s, full){
 function drawHud(){
   // eigene Leiste oben (die Spielwelt beginnt erst darunter)
   const y = 5, h = 28, ty = y + h / 2 + 1;
-  cx.fillStyle = 'rgba(8,10,28,.62)'; cx.fillRect(0, 0, W, HUD_H);
+  cx.fillStyle = 'rgba(8,10,28,.5)'; cx.fillRect(0, 0, W, HUD_H);
   cx.textBaseline = 'middle';
   // Leben
   pill(6, y, 80, h);
@@ -1495,9 +1512,11 @@ function resize(){
     cw = Math.min(cw, innerWidth - 2 * (Math.max(lr, jb) + 34));
   }
   cw = Math.max(200, cw); ch = Math.max(200, ch);
-  viewH = clamp(W * ch / cw, 380, 760);
+  // Mindesthoehe der Sicht: im flachen Querformat etwas weniger (gut 3 Etagen), damit der Ninja groesser wird
+  const vMin = innerWidth > innerHeight ? 330 : 380;
+  viewH = clamp(W * ch / cw, vMin, 760);
   scale = Math.min(cw / W, ch / viewH);
-  if(scale > 1.6){ scale = 1.6; viewH = clamp(ch / scale, 380, 760); scale = Math.min(scale, ch / viewH); }
+  if(scale > 1.6){ scale = 1.6; viewH = clamp(ch / scale, vMin, 760); scale = Math.min(scale, ch / viewH); }
   dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.style.width = Math.round(W * scale) + 'px'; cv.style.height = Math.round(viewH * scale) + 'px';
   cv.width = Math.round(W * scale * dpr); cv.height = Math.round(viewH * scale * dpr);

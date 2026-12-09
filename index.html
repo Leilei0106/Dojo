@@ -442,8 +442,8 @@ h1.rtitle{font-weight:400;}
 .q-card{padding-top:18px;padding-bottom:14px;}
 .hint-emoji,.rh-emoji{font-size:min(3rem,6.5vh);}
 .qemoji-big{font-size:min(3.4rem,6.5vh);margin-bottom:4px;}
-.speak-btn{width:min(74px,10vh);height:min(74px,10vh);font-size:min(1.9rem,4.2vh);}
-.speak-btn.small{width:min(60px,8.5vh);height:min(60px,8.5vh);font-size:min(1.6rem,3.6vh);}
+.speak-btn{width:max(48px,min(74px,10vh));height:max(48px,min(74px,10vh));font-size:max(1.3rem,min(1.9rem,4.2vh));}
+.speak-btn.small{width:max(48px,min(60px,8.5vh));height:max(48px,min(60px,8.5vh));font-size:max(1.3rem,min(1.6rem,3.6vh));}
 .ab-emoji-area{font-size:min(3rem,6vh);}
 .shadow-stage{width:min(160px,21vh);height:min(160px,21vh);}
 .shadow-target{font-size:min(5rem,11vh);}
@@ -453,11 +453,64 @@ h1.rtitle{font-weight:400;}
 .flag-svg{max-height:min(130px,17vh);width:auto;max-width:min(190px,55vw);}
 .mem-grid{max-width:min(420px,56vh);}
 @media(min-width:700px){.mem-grid{max-width:min(500px,60vh);}.shadow-stage{width:min(190px,22vh);height:min(190px,22vh);}.shadow-target{font-size:min(6rem,12vh);}}
+.q-main,.q-side{display:contents;}
 .rh-head{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;}
 .rh-head .rh-emoji,.rh-head .rh-word,.rh-head .speak-btn{margin:0;}
 @media(max-height:700px){#words-content,#math-content,#quiz-content,.dark-content{padding-bottom:calc(14px + env(safe-area-inset-bottom));}}
 /* Weniger Bewegung gewünscht: alle Animationen praktisch aus */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}.streak-pop{animation:none!important;opacity:1;}}
+
+/* Handy quer (niedrige Höhe): Frage links, Antworten rechts – passt ohne Scrollen */
+@media (orientation:landscape) and (max-height:500px){
+  #words-content,#math-content,#quiz-content,.dark-content{max-width:880px;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));justify-content:flex-start;}
+  .g-top{min-height:48px;margin-bottom:6px;}
+  .dark-header.compact{position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);height:48px;margin:0;gap:8px;white-space:nowrap;pointer-events:none;}
+  .dark-header.compact .gicon{width:34px;height:34px;flex-basis:34px;font-size:1.1rem;border-radius:11px;}
+  .dark-header.compact h1{font-size:1.25rem;}
+  .progress-label{max-width:none;margin-bottom:4px;font-size:.68rem;}
+  .progress-wrap{max-width:none;height:8px;margin-bottom:8px;}
+  .glass-card.q-card{max-width:none;flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:22px;row-gap:0;align-items:center;align-content:center;padding:12px 18px;}
+  .q-card>.q-main{display:block;grid-column:1;grid-row:1;}
+  .q-card>.q-side{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;align-items:stretch;justify-content:center;}
+  .q-side>*{margin-top:0;margin-bottom:0;}
+  .q-side>.btn-cm{margin-top:12px;align-self:center;}
+  .q-card>.feedback-line{grid-column:1;grid-row:2;align-self:start;}
+  .q-card>.feedback-line{margin-top:6px;font-size:1rem;min-height:24px;}
+  .q-card .g-ask{margin:2px 0 4px;font-size:.85rem;}
+  /* Bilder & Zeichen */
+  .hint-emoji,.rh-emoji{font-size:2.6rem;}
+  .hint-text{margin-bottom:8px;}
+  .word-display{margin-bottom:6px;}
+  .qemoji-big{font-size:2.6rem;margin-bottom:0;}
+  .q-text-display{margin-bottom:4px;font-size:1rem;line-height:1.35;}
+  .speak-btn{width:52px;height:52px;font-size:1.4rem;margin:2px 0 6px;}
+  .speak-btn.small{width:48px;height:48px;font-size:1.3rem;margin:0;}
+  .equation{margin:2px 0 6px;}
+  .shadow-stage{width:min(200px,46vh);height:min(200px,46vh);margin:0 auto 6px;}
+  .shadow-target{font-size:min(6rem,26vh);}
+  .anlaut-letter{font-size:min(6rem,28vh);}
+  .clock-svg{width:min(210px,50vh);height:min(210px,50vh);margin:0 auto 4px;}
+  .flag-display{margin:0 0 6px;}
+  .flag-svg{max-height:min(150px,36vh);max-width:100%;}
+  .compare-row{margin:0 0 6px;}
+  .compare-side{min-height:min(120px,28vh);}
+  .cp-eq{margin:0 0 4px;}
+  .rh-head{margin-bottom:6px;}
+  /* Antworten rechts: groß genug, um Bilder gut zu erkennen */
+  .q-side>.ab-choices .ab-btn{max-width:none;}
+  .ab-emoji-area{font-size:min(3.6rem,15vh);padding:4px 0 2px;}
+  .ab-btn.rh-opt{margin-bottom:8px;}
+  .ab-btn.rh-opt .ab-inner{padding:8px 10px;min-height:50px;}
+  .sh-choice,.odd-card{height:min(118px,27vh);font-size:min(3.6rem,15vh);}
+  .shadow-choices,.odd-grid{gap:10px;}
+  .w-choices{gap:12px;}
+  .mchoices.grid2 .mcb{min-height:min(76px,19vh);}
+  .cmp-btn{min-height:min(90px,24vh);max-width:130px;}
+  /* Memory: 8 Karten pro Reihe */
+  .mem-stats{max-width:none;margin-bottom:8px;}
+  .mem-stat{padding:6px 14px;}
+  .mem-grid,.mem-grid.cols4{max-width:min(760px,calc((100vh - 170px) * 4.3));grid-template-columns:repeat(8,1fr);gap:9px;margin-bottom:6px;}
+}
 </style>
 </head>
 <body>
@@ -1071,7 +1124,7 @@ function renderQuestion(def){
   paint(def,gameHeader(def,false)+
     `<div class="progress-label">${def.unit||'Frage'} ${s.i+1} / ${n} <span class="pl-score">· 🎯 <b>${s.score}</b></span></div>`+
     `<div class="progress-wrap" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${s.i}"><div class="progress-bar-inner" style="width:${s.i/n*100}%"></div></div>`+
-    `<div class="glass-card q-card enter">${q.badge?`<div class="cat-badge">${q.badge}</div>`:''}${q.prompt||''}${q.ask?`<div class="g-ask">${q.ask}</div>`:''}<div class="${q.wrapClass}">${choices}</div>${check}<div class="feedback-line" role="status" aria-live="polite"></div></div>`);
+    `<div class="glass-card q-card enter"><div class="q-main">${q.badge?`<div class="cat-badge">${q.badge}</div>`:''}${q.prompt||''}${q.ask?`<div class="g-ask">${q.ask}</div>`:''}</div><div class="q-side"><div class="${q.wrapClass}">${choices}</div>${check}</div><div class="feedback-line" role="status" aria-live="polite"></div></div>`);
 }
 function pick(def,i){
   const s=def.s;if(!s||s.locked||!s.q)return;
@@ -1425,6 +1478,21 @@ defineGame('compare',{title:'Balance',icon:'⚖️',sub:'Wo sind mehr?',colors:[
       okText:`🎉 Richtig! ${l} ist ${CMP_WORD[cor]} ${r}.`,badText:`${l} ist ${CMP_WORD[cor]} ${r}`,summary:()=>`${l} ${esc(cor)} ${r}`};
   }});
 
+/* Alte Arcade-Rekorde (vor dem Fortschritts-Speicher) einmalig übernehmen */
+(function migrateOldRecords(){
+  const OLD={klotzfall:'klotzfall-best',gipfelsprung:'gipfelsprung-best',flipper:'flipper-best'};
+  for(const id in OLD){
+    try{
+      const v=parseInt(localStorage.getItem(OLD[id]),10);
+      if(!(v>0))continue;
+      const cur=FX.prog&&FX.prog.get?FX.prog.get(id):null;
+      if(cur&&v>(cur.best||0)){
+        if(FX.prog.set)FX.prog.set(id,{best:v});
+        else if(FX.prog.all){const all=FX.prog.all();all[id]=Object.assign(all[id]||{plays:0,best:0,stars:0},{best:v});}
+      }
+    }catch(e){}
+  }
+})();
 renderHubProgress();
 FX.mountToggles($('#hub-toggles'));
 </script>
