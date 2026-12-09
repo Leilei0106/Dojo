@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lennox Dojo">
 <meta name="theme-color" content="#0A0E1A">
-<meta name="description" content="Ninjago Lennox Dojo - 12 Lern-Spiele für junge Ninja">
+<meta name="description" content="Ninjago Lennox Dojo - 13 Lern-Spiele für junge Ninja">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -61,6 +61,7 @@ body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;backgrou
 .game-card:nth-child(7){animation-delay:.35s;}.game-card:nth-child(8){animation-delay:.40s;}
 .game-card:nth-child(9){animation-delay:.45s;}.game-card:nth-child(10){animation-delay:.50s;}
 .game-card:nth-child(11){animation-delay:.55s;}.game-card:nth-child(12){animation-delay:.60s;}
+.game-card:nth-child(13){animation-delay:.65s;}
 @keyframes cardReveal{from{transform:translateY(40px) scale(.8);opacity:0;}to{transform:translateY(0) scale(1);opacity:1;}}
 .game-card.available{background:linear-gradient(180deg,rgba(26,31,46,.95),rgba(10,14,26,.95));backdrop-filter:blur(10px);border:2px solid rgba(255,199,0,.25);box-shadow:0 6px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,199,0,.1);}
 .game-card.available::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#FFC700,transparent);}
@@ -81,6 +82,7 @@ body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;backgrou
 .theme-sequence .game-icon-wrap{background:linear-gradient(135deg,#FF6B00,#E63946);border-color:#FF6B00;}
 .theme-odd .game-icon-wrap{background:linear-gradient(135deg,#8B5CF6,#E63946);border-color:#8B5CF6;}
 .theme-compare .game-icon-wrap{background:linear-gradient(135deg,#06D6A0,#FFC700);border-color:#06D6A0;}
+.theme-klotzfall .game-icon-wrap{background:linear-gradient(135deg,#c4271f,#e9b949);border-color:#e9b949;}
 .game-name{font-family:'Russo One',sans-serif;font-size:.82rem;color:#fff;margin-bottom:3px;line-height:1.2;letter-spacing:.5px;}
 .game-desc{font-size:.6rem;color:rgba(255,255,255,.55);font-weight:700;line-height:1.3;margin-bottom:7px;min-height:22px;}
 .game-badge{display:inline-block;padding:3px 8px;border-radius:10px;font-size:.55rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;}
@@ -314,7 +316,7 @@ body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;backgrou
       <h1 class="hub-title">NINJAGO</h1>
       <div class="hub-subtitle">Lennox Dojo</div>
     </div>
-    <p class="hub-sub">12 <b>Spinjitzu</b>-Herausforderungen für junge Ninja ⚔️</p>
+    <p class="hub-sub">13 <b>Spinjitzu</b>-Herausforderungen für junge Ninja ⚔️</p>
     <div class="section-label">Wähle dein Training</div>
     <div class="games-grid">
       <button class="game-card available theme-words" onclick="show('words')"><div class="age-tag">5-7 J.</div><div class="game-icon-wrap">📚</div><div class="game-name">Worte</div><div class="game-desc">Schriftzeichen</div><span class="game-badge badge-play">▶ Lloyd</span></button>
@@ -329,8 +331,9 @@ body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;backgrou
       <button class="game-card available theme-sequence" onclick="show('sequence')"><div class="age-tag">5-9 J.</div><div class="game-icon-wrap">⚡</div><div class="game-name">Reihe</div><div class="game-desc">Blitz-Logik</div><span class="game-badge badge-new">⚡ Logik</span></button>
       <button class="game-card available theme-odd" onclick="show('odd')"><div class="age-tag">4-7 J.</div><div class="game-icon-wrap">🎯</div><div class="game-name">Eindringling</div><div class="game-desc">Außenseiter</div><span class="game-badge badge-new">🎯 Spion</span></button>
       <button class="game-card available theme-compare" onclick="show('compare')"><div class="age-tag">5-8 J.</div><div class="game-icon-wrap">⚖️</div><div class="game-name">Wiegen</div><div class="game-desc">Vergleichen</div><span class="game-badge badge-new">⚖ Balance</span></button>
+      <button class="game-card available theme-klotzfall" onclick="location.href='klotzfall.html'"><div class="age-tag">6-10 J.</div><div class="game-icon-wrap">🧱</div><div class="game-name">Klotzfall</div><div class="game-desc">Steine stapeln</div><span class="game-badge badge-hot">🏯 Tempel</span></button>
     </div>
-    <div class="hub-tagline">12 Trainings · Über 1000 Aufgaben <span>⚡</span></div>
+    <div class="hub-tagline">13 Trainings · Über 1000 Aufgaben <span>⚡</span></div>
   </div>
 </div>
 

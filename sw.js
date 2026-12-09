@@ -1,8 +1,9 @@
 // Service Worker für Lennox Dojo - macht App offline-fähig
-const CACHE_NAME = 'lennox-dojo-v1';
+const CACHE_NAME = 'lennox-dojo-v2';
 const ASSETS = [
   './',
   './index.html',
+  './klotzfall.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
