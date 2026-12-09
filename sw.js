@@ -1,6 +1,6 @@
 // Service Worker für Lennox Dojo - macht App offline-fähig
 // Strategie: erst Netzwerk (immer die neueste Version), bei fehlendem Internet der Cache.
-const CACHE_NAME = 'lennox-dojo-v3';
+const CACHE_NAME = 'lennox-dojo-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,13 @@ const ASSETS = [
   './gipfelsprung.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './maskable-192.png',
+  './maskable-512.png',
+  './apple-touch-icon.png',
+  './favicon.ico',
+  './favicon-32.png',
+  './icon.svg'
 ];
 
 // Bei Installation: Alle Dateien frisch vom Server holen und cachen
