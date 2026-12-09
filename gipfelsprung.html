@@ -714,7 +714,7 @@ function step(dt){
   time += dt;
   if(state === 'play'){ stats.time += dt; updatePlayer(dt); updateSword(dt); }
   else if(p.atk > 0) p.atk = Math.max(0, p.atk - dt);
-  else if(state === 'clear' || state === 'dead'){
+  if(state === 'clear' || state === 'dead'){
     // Nach Sieg/Niederlage laeuft die Szene kurz weiter, dann kommt der Ergebnis-Bildschirm
     p.vy = Math.min(p.vy + PHYS.grav * dt, PHYS.maxFall); p.vx *= .9;
     if(state === 'clear'){ p.vy = 0; if(Math.random() < dt * 25) burst(rnd(20, W - 20), camY + rnd(0, playH() * .4), 1, 'confetti'); }

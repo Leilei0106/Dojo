@@ -267,6 +267,7 @@ const fmt = n => Math.round(n).toLocaleString('de-DE');
    pro Teilschritt hoechstens ~3 Einheiten weiterkommt (kein Durchtunneln).
    ===================================================================== */
 const W = 400, H = 720, R = 9, G = 900, DT = 1/120, VMAX = 2600;
+const TABLE_MID = 186 / W; // x-Mitte zwischen den Flippern (Anteil der Tischbreite)
 const FL_UP = 26, FL_DN = 15;            // Flipper-Winkelgeschwindigkeit (rad/s)
 const SAVER_S = 10;                       // Ball-Retter in den ersten Sekunden
 const D2R = Math.PI/180;
@@ -1301,7 +1302,8 @@ window.addEventListener('keyup', e => {
 });
 window.addEventListener('pointerdown', e => {
   if (state !== 'play' || e.target.closest('header,.ov,#bLaunch')) return;
-  const side = e.clientX < window.innerWidth/2 ? 'L' : 'R';
+  const r = cv.getBoundingClientRect(), mid = r.width ? r.left + r.width * TABLE_MID : window.innerWidth/2; // Trennlinie = Mitte zwischen den Flippern
+  const side = e.clientX < mid ? 'L' : 'R';
   ptrs.set(e.pointerId, side);
   if (side === 'R' && readyBall()) startCharge();
   if (e.cancelable) e.preventDefault();
