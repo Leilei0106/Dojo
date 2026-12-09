@@ -89,11 +89,12 @@ button:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
  .stats dt{font-size:10px}
  .stats dd{font-size:20px}
  .btns{display:flex;flex-direction:column;gap:6px}
- .btns button{min-height:30px;font-size:11px;padding:0 10px;border-radius:10px}
+ .btns button{min-height:40px;font-size:11px;padding:0 10px;border-radius:10px}
  .keys{display:none}
  .pad{display:grid}
  .moon{display:none}
 }
+@media (max-width:400px){header{flex-wrap:wrap;row-gap:6px}header h1{order:-1;flex:1 0 100%;font-size:22px}.stats dt{font-size:9px;letter-spacing:0}.stats dd{font-size:18px}.panel.next{flex:0 0 66px}.panel.sc{padding:8px 8px}.stats{gap:6px}}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 </head>
