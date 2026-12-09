@@ -357,8 +357,11 @@ body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;backgrou
 <script>
 // PWA Service Worker registrieren
 if('serviceWorker' in navigator){
+  // Neue Version installiert: Seite einmal automatisch neu laden
+  let swReloaded=false;const hadCtrl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtrl&&!swReloaded){swReloaded=true;location.reload();}});
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('sw.js').catch(e=>console.log('SW failed',e));
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(e=>console.log('SW failed',e));
   });
 }
 function show(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+n).classList.add('active');window.scrollTo(0,0);if(n==='words'){wPhase='start';wRender();}if(n==='math'){mPhase='start';mRender();}if(n==='quiz'){qPhase='start';qRender();}if(n==='memory'){memInit();}if(n==='shadow'){shInit();}if(n==='rhyme'){rhInit();}if(n==='anlaut'){anInit();}if(n==='clock'){clInit();}if(n==='flags'){flInit();}if(n==='sequence'){sqInit();}if(n==='odd'){odInit();}if(n==='compare'){cpInit();}}

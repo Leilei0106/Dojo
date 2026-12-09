@@ -1,5 +1,6 @@
 // Service Worker für Lennox Dojo - macht App offline-fähig
-const CACHE_NAME = 'lennox-dojo-v2';
+// Strategie: erst Netzwerk (immer die neueste Version), bei fehlendem Internet der Cache.
+const CACHE_NAME = 'lennox-dojo-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -10,10 +11,12 @@ const ASSETS = [
   './icon-512.png'
 ];
 
-// Bei Installation: Alle Dateien cachen
+// Bei Installation: Alle Dateien frisch vom Server holen und cachen
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))
+    )
   );
   self.skipWaiting();
 });
@@ -30,11 +33,22 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Bei Anfrage: Erst Cache, dann Netzwerk
+// Bei Anfrage: Erst Netzwerk, dann Cache (offline)
 self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const sameOrigin = new URL(req.url).origin === self.location.origin;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request).catch(() => caches.match('./index.html'));
-    })
+    fetch(sameOrigin ? new Request(req, { cache: 'no-cache' }) : req)
+      .then((res) => {
+        if (sameOrigin && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() =>
+        caches.match(req).then((c) => c || (req.mode === 'navigate' ? caches.match('./index.html') : undefined))
+      )
   );
 });
